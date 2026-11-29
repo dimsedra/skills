@@ -21,10 +21,10 @@ jobs:
           node-version: 22
 
       - name: Run setup script tests
-        run: node --test setup/scripts/
+        run: node --test setup/scripts/*.test.mjs
 
       - name: Run skill checker tests
-        run: node --test scripts/
+        run: node --test scripts/*.test.mjs
 
       - name: Verify skills repository
         run: node scripts/check-skills.mjs
