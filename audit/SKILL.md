@@ -19,7 +19,7 @@ A subagent starts blind to our session history and does not know where your skil
 
 Before spawning the subagent, resolve the exact full paths on disk and pass:
 1. The full absolute path to the instruction file (`BLUEPRINT-AUDITOR.md` or `CODE-AUDITOR.md`), telling the subagent to read it first.
-2. For **Code Diff Audits**, the exact `git diff` command or commit range and full absolute paths to the modified files. For **Blueprint Audits**, the full absolute paths to the existing codebase files the Blueprint references, plus `method/SKILL.md`.
+2. For **Code Diff Audits**, the exact `git diff` command or commit range and full absolute paths to the modified files. For **Blueprint Audits**, the full absolute paths to the existing codebase files (and relevant dependency manifests) the Blueprint references, plus `method/SKILL.md` and `research/EXTERNAL.md` (making sure the subagent has external docs or web research access when external APIs or libraries need verification).
 3. The full absolute paths to any relevant Intent, Blueprint, ADR, or brand design files in `docs/`.
 4. The full absolute path to our `Engineering Rules & Directives`.
 

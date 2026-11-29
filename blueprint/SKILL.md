@@ -82,8 +82,8 @@ Intent goals deferred to a later iteration, and why.
 
 Before presenting a new or substantially revised Blueprint to me, run a single focused check via `Blueprint Auditor` (`audit/BLUEPRINT-AUDITOR.md`, invoked through `/audit`):
 
-1. Pass full absolute paths to `audit/BLUEPRINT-AUDITOR.md`, the draft Blueprint, the parent Intent, our `Engineering Rules & Directives`, `method/SKILL.md`, and the real codebase files the Blueprint references.
-2. This check is strictly a sanity check, not a license to bloat the plan with defensive edge-case walls. It verifies four things: fidelity to the Intent, no hallucinated APIs or functions against the real codebase, transparency (whether the "How", method explanation, and commit plan are plain, non-brittle, and easy for me to follow), and zero scope creep.
+1. Pass full absolute paths to `audit/BLUEPRINT-AUDITOR.md`, the draft Blueprint, the parent Intent, our `Engineering Rules & Directives`, `method/SKILL.md`, `research/EXTERNAL.md` (when external libraries or APIs are involved), and the real codebase files and dependency manifests the Blueprint references. Give the subagent access to external docs/web research tools when external APIs need verification.
+2. This check is strictly a sanity check, not a license to bloat the plan with defensive edge-case walls. It verifies four things: fidelity to the Intent, no hallucinated APIs or functions against both the real codebase and current official external docs, transparency (whether the "How", method explanation, and commit plan are plain, non-brittle, and easy for me to follow), and zero scope creep.
 3. If the auditor flags an `INTENT_GAP`, stop and bring that question to me via `/align` instead of inventing a product rule.
 4. Fix any real hallucination, mismatch, brittle detail, unclear explanation, or scope creep directly in the draft. Only run one follow-up check if you had to make structural changes to the plan.
 
