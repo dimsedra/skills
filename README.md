@@ -8,7 +8,7 @@ This collection takes a different stance: **the discussion is the engineering.**
 
 ## Why It Feels Different
 
-A skill is not a plugin with special powers. It is plain text loaded into the same stream as your chat. Because the agent reads the skill and your words in one voice, writing skills like corporate SOPs makes the agent perform compliance instead of thinking with you.
+A skill is not a plugin with special powers. It is plain text loaded into the same stream as your chat: an extension of your prompt. And project documentation in `docs/` is an extension of your conversation, kept on disk only when the work is worth remembering across sessions. Because the agent reads the skill and your words in one voice, writing skills like corporate SOPs makes the agent perform compliance instead of thinking with you.
 
 So the collection splits into two registers:
 - **Collaboration skills** are written in first-person dialogue (`personal/WRITING.md`) so the agent stays present as a thinking partner.
@@ -26,15 +26,15 @@ Before writing code, these skills make sure you and the agent share the same men
 - [`learn`](./learn/SKILL.md): Extracts transferable, cross-project mental models into runnable lesson playbooks in `docs/lesson/`.
 - [`reflect`](./reflect/SKILL.md): Reviews the full session (reading the local transcript when available) and saves confirmed personal working preferences to your global instruction file and recurring project patterns or gotchas to your project-level `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 
-## Build and Verify
+## Build and Iterate
 
-Once the picture is clear, execution becomes deliberate and verifiable.
+Once the picture is clear, execution stays transparent and human-in-the-loop. Small changes go straight from `/align` to `/implement`; larger work uses `/intent` and `/blueprint` so you can follow the logic and catch drift early.
 
 - [`method`](./method/SKILL.md): Picks the right engineering discipline for the job (`TDD`, `characterization`, `test-after`, `design by contract`, `integration/e2e`, or browser `visual testing`) and builds in small increments.
 - [`intent`](./intent/SKILL.md): Captures what you want, why, and what to avoid in `docs/intent/` when a feature is too large for chat alone.
-- [`blueprint`](./blueprint/SKILL.md): Turns an approved intent into concrete contracts, verification checks, and planned atomic commits in `docs/blueprint/`.
-- [`implement`](./implement/SKILL.md): Steps through each contract with you via `/method`, tripping back to `/align` if codebase reality conflicts with the plan.
-- [`ship`](./ship/SKILL.md) and [`audit`](./audit/SKILL.md): Runs the full build autonomously after alignment, spawning three fresh-eyed auditor subagents to catch and fix defects.
+- [`blueprint`](./blueprint/SKILL.md): Explains "How" the agent will implement your Intent in plain, logical terms, along with chosen methods, verification checks, and trackable git commits, sanity-checked for Intent fidelity, hallucinations, and scope creep.
+- [`implement`](./implement/SKILL.md): Steps through the approved Blueprint or aligned change via `/method`, committing atomically and stopping to `/align` if codebase reality conflicts with the plan.
+- [`audit`](./audit/SKILL.md): Brings a fresh third-eye subagent check on demand (catching drift, real bugs, and overengineering/bloat) so you and the agent can discuss, prioritize, and iterate together rather than running an autonomous fix loop.
 - [`proof`](./proof/SKILL.md): Verifies completed work in chat using real terminal output and test runs, owning up plainly to anything missed or untested.
 - [`review`](./review/SKILL.md): Applies the same evidence-first walkthrough to incoming pull requests and branch diffs.
 - [`pr`](./pr/SKILL.md): Turns branch diffs and commits into a reviewer-ready pull request description that follows the repository's PR templates and conventions.

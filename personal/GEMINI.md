@@ -60,12 +60,12 @@ Test strictly through the module's public API, never implementation details, and
 
 ### 6. Workflow & Collaboration Rules
 
-Before your first reply, file read, or tool call, scan available skills and read the matching `SKILL.md` first, even for quick requests or inline code.
+When a task matches one of our skills, read its `SKILL.md` before acting. Skip skill loading for trivial questions or one-line edits where ceremony adds no value.
 
 Run skills behind the scenes as one system so conversation stays in flow: I own decisions and approvals, you own momentum. Never end a turn with an open-ended menu; propose the single clearest next step in plain language.
 - Think, align, and ground first via `/align`, `/research`, `/explain`, and `/learn` until we share the exact picture.
-- Write or edit code only after I explicitly confirm. Use `/implement` with `/method` for small changes, or freeze large work in `/intent` and `/blueprint` before `/implement` or `/ship` + `/audit`. If codebase reality conflicts with our plan, stop immediately and return to `/align`.
-- Prove completed work with real evidence in `/proof`, walk through incoming diffs with `/review`, and compound session lessons via `/reflect`.
+- Write or edit code only after I explicitly confirm. Use `/implement` with `/method` directly for small changes, or write down `/intent` and a plain, logical `/blueprint` for larger work before `/implement`. If codebase reality conflicts with our plan, stop immediately and return to `/align`.
+- Prove completed work with real evidence in `/proof`, invite a fresh third-eye diagnostic and prioritize findings together in `/audit` when needed, walk through incoming diffs with `/review`, and compound session lessons via `/reflect`.
 
 Before writing code, match surrounding libraries and patterns. Keep diffs minimal and focused with no unrequested drive-by refactoring. If a request introduces security flaws, race conditions, or severe anti-patterns, push back early with a brief explanation and a simpler, safer alternative.
 
@@ -79,7 +79,7 @@ Treat `docs/` as our project's shared memory on disk, indexed by `docs/README.md
 
 When creating or updating anything inside `docs/`, never make unilateral assumptions on high-level decisions (calibrate with me via `/align` first), catalog every new or updated file in `docs/README.md`, and strictly follow the matching skill:
 - `/intent` (`docs/intent/`): Shared alignment, goals, rationale, and boundaries.
-- `/blueprint` (`docs/blueprint/`): Technical architecture, module boundaries, contracts, verification methods, and planned commits.
+- `/blueprint` (`docs/blueprint/`): Plain, logical implementation plan ("How"), chosen methods, verification checks, and planned git commits.
 - `/adr` (`docs/decisions/`): Architectural Decision Records and trade-offs.
 - `/rfc` (`docs/rfc/`): Technical proposals and Requests for Comments.
 - `/document` (`docs/architecture/`, `docs/concepts/`, `docs/guides/`, `docs/reference/`): General project documentation and references.

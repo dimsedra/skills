@@ -40,7 +40,7 @@ author: [Name or Role]
 reviewers: [Names or Roles]
 created_date: YYYY-MM-DD
 review_deadline: YYYY-MM-DD
-parent_prd: null
+parent_intent: null
 supersedes: null
 superseded_by: null
 ---

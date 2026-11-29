@@ -31,8 +31,7 @@ status: Proposed
 date: YYYY-MM-DD
 deciders: [Names or Roles]
 tags: [architecture, storage, messaging]
-parent_prd: null
-parent_srs: null
+parent_intent: null
 supersedes: null
 superseded_by: null
 ---
@@ -52,5 +51,5 @@ Walk through the other realistic options we evaluated. For each alternative, exp
 Explain what becomes easier or better with this choice, what becomes harder or adds operational overhead, and any risks we need to watch out for along with how we plan to handle them.
 
 ## Verification & Related Context
-Briefly note how we will keep the codebase aligned with this decision (such as linter rules, tests, or review checks) and link to any superseded ADRs or related PRD/SRS specs if relevant.
+Briefly note how we will keep the codebase aligned with this decision (such as linter rules, tests, or review checks) and link to any superseded ADRs or related Intent/Blueprint docs if relevant.
 ```

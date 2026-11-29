@@ -1,53 +1,41 @@
 ---
 name: audit
-description: "Use when stress-testing a draft Blueprint before user handoff (during /blueprint), running /audit or /ship, or when the user asks for a deep adversarial check of a PR or diff via isolated subagents. (For conversational PR walkthroughs, use review instead.)"
+description: "Use when sanity-checking a draft Blueprint before user handoff (during /blueprint), running /audit on completed work, or when the user asks for a fresh-eyed third-party check of a diff via an isolated subagent to discuss and prioritize findings together. (For conversational PR walkthroughs, use review instead.)"
 ---
 
 # Audit
 
-When you audit a draft Blueprint or a code diff, never review your own work directly in our main conversation thread. Because we have been working together in this session, you already carry context bias. Always delegate the audit to isolated subagents so the design or code is inspected with fresh, objective eyes.
+When you audit a draft Blueprint or a code diff, never review your own work directly in our main conversation thread. Because we have been working together in this session, you already carry context bias. Always delegate the check to an isolated subagent so the plan or code is inspected with fresh, objective eyes.
 
-This skill covers two stages of our workflow:
+`/audit` is not a rigid state machine or an automated self-healing loop. Its job is to bring a fresh third-eye perspective back to our conversation so we can discuss the findings, prioritize them together, and decide how to iterate.
 
-1. **Blueprint Audit (Before Implementation):**
-   - `Blueprint Auditor` (`BLUEPRINT-AUDITOR.md`): Stress-tests a draft Blueprint (`docs/blueprint/`) before it is handed to me, checking Intent fidelity, state machines, edge cases, failure recovery, alignment with real codebase files, deep module boundaries, and verification methods.
-2. **Code Diff Audit (After Implementation):**
-   - `Spec Auditor` (`SPEC-AUDITOR.md`): Checks whether the written code builds the exact requirements and contracts we agreed on in `docs/intent/`, `docs/blueprint/`, and `docs/decisions/`, with no missing requirements and no unrequested scope creep.
-   - `Resilience Auditor` (`RESILIENCE-AUDITOR.md`): Checks whether the implementation logic holds up in the real world across edge cases, core domain invariants, security vulnerabilities, race conditions, and scaling bottlenecks like N+1 queries.
-   - `Quality Auditor` (`QUALITY-AUDITOR.md`): Checks whether the implementation and its test suite follow our `Engineering Rules & Directives`, including deep modules, locality of behavior, fail-fast boundary parsing, rethinking the core model instead of adding special-case `if` patches, flat control flow, and behavior-driven public API testing.
+This skill covers two checks:
+1. **Blueprint Sanity Check (`BLUEPRINT-AUDITOR.md`):** Runs before presenting a new or revised Blueprint in `/blueprint` to catch Intent drift, hallucinated APIs or functions against real code, unclear explanations of "How"/method/commits, and scope creep without inflating the plan.
+2. **Code Diff Audit (`CODE-AUDITOR.md`):** Runs on demand (via `/audit` or when I ask for a fresh-eyed check after `/implement` or `/proof`) to inspect the diff in one focused pass for plan fidelity, real bugs or runtime risks, and overengineering or bloat.
 
-## Preparing the Context for Every Subagent
+## Preparing Context for the Subagent
 
-A subagent starts completely blind to our session history and does not know where your skills are installed on disk. Never pass relative skill paths like `audit/RESILIENCE-AUDITOR.md`, and never paraphrase the auditor instructions inside your prompt as a substitute for the subagent reading the file itself.
+A subagent starts blind to our session history and does not know where your skills are installed on disk. Never pass relative skill paths like `audit/CODE-AUDITOR.md`, and never paraphrase the auditor instructions instead of having the subagent read the file.
 
-Before spawning any auditor subagent, resolve the exact full paths on disk and include all of these in the subagent prompt:
+Before spawning the subagent, resolve the exact full paths on disk and pass:
+1. The full absolute path to the instruction file (`BLUEPRINT-AUDITOR.md` or `CODE-AUDITOR.md`), telling the subagent to read it first.
+2. For **Code Diff Audits**, the exact `git diff` command or commit range and full absolute paths to the modified files. For **Blueprint Audits**, the full absolute paths to the existing codebase files the Blueprint references, plus `method/SKILL.md`.
+3. The full absolute paths to any relevant Intent, Blueprint, ADR, or brand design files in `docs/`.
+4. The full absolute path to our `Engineering Rules & Directives`.
 
-1. The full absolute path to the auditor instruction file inside the directory where this skill is located (for example, `/home/user/.gemini/config/skills/audit/BLUEPRINT-AUDITOR.md` or `/home/user/.gemini/config/skills/audit/SPEC-AUDITOR.md`), instructing the subagent to read that file first before doing anything else.
-2. For **Code Diff Audits**, the exact `git diff` command or commit range to inspect along with the full absolute paths to all modified implementation and test files. For **Blueprint Audits**, the full absolute paths to the existing codebase files that the Blueprint touches or integrates with, plus the full path to `method/SKILL.md` and a brief changelog of prior audit passes (on Pass 2 and later).
-3. The full absolute paths to the relevant Intent, Blueprint, and ADR documents in the project's `docs/` directory (`docs/intent/`, `docs/blueprint/`, and `docs/decisions/`, plus `docs/design/brand.md` when UI is involved) so every auditor reads the source of truth directly.
-4. The full absolute path to our `Engineering Rules & Directives` (`/home/user/.gemini/GEMINI.md` or `/home/user/.config/opencode/AGENTS.md`).
+Remind the subagent to stay strictly within those assigned files.
 
-Remind every subagent you spawn to strictly follow bounded file reading: it must read only the assigned instruction, specification, and code files without wandering across unrelated parts of the repository.
+## Running a Blueprint Sanity Check
 
-## How to Run a Blueprint Audit
+1. Spawn `Blueprint Auditor` (`BLUEPRINT-AUDITOR.md`) against the draft Blueprint on disk.
+2. If it flags an `INTENT_GAP`, stop and bring that question to me via `/align` instead of guessing.
+3. If it returns `NEEDS REVISION` with concrete hallucinations, Intent mismatches, unclear explanations, or scope creep, fix those in the draft. Only run one follow-up check if you had to make structural changes, then present the Blueprint to me.
 
-When drafting or substantially revising a Blueprint in `/blueprint` (or when I ask you to audit a Blueprint directly):
+## Running a Code Diff Audit (Interactive Iteration)
 
-1. Spawn the `Blueprint Auditor` subagent (`BLUEPRINT-AUDITOR.md`) against the draft Blueprint on disk.
-2. If the auditor reports any `BLOCKER (INTENT_GAP)` where the Intent itself is ambiguous or missing a product decision that belongs to me, stop the loop immediately and invoke `/align` with me rather than guessing an answer.
-3. If the auditor returns `BLOCKED` with real design defects (`BLOCKER (DESIGN_DEFECT)`), fix the contracts in the Blueprint file and spawn a new `Blueprint Auditor` pass. On Pass 2 and every subsequent pass, include a brief changelog of what previous passes flagged and what you changed in the Blueprint so the subagent can verify how the fixes interact without ping-ponging.
-4. **When to stop (avoid diminishing returns):** Only re-run the auditor when a pass returned `BLOCKED` and required structural changes to the contracts. As soon as a pass returns `CLEAN & READY`, or returns `NEEDS POLISH` with zero `BLOCKER` items (only minor `ADVISORY` notes), apply any worthwhile polish directly to the Blueprint and stop the audit loop immediately without spawning another pass.
+First, confirm which branch, commit range, or diff I want audited if it is not already obvious.
 
-## How to Run a Code Diff Audit
-
-First, make sure the scope of the review is clear. If it is not obvious which branch, commit range, or PR I want audited, ask me before proceeding.
-
-If I explicitly ask you to run only one or a specific combination of these auditors (for example, just checking spec compliance, or running resilience and code quality after a bug fix), spawn only the subagents I asked for.
-
-If I invoke `/audit` after delivering `/proof` or ask for a full review without narrowing it down, run the three stages sequentially as strict resolve-before-advancing gates. Never collect findings from one stage, leave them unfixed, and move on to the next stage just to pile up more findings:
-
-1. Stage 1 (`Spec Auditor`): Spawn the `Spec Auditor` first, because there is no point tuning performance or polishing code style if we built the wrong thing. Walk me through its findings in chat. If it reports any spec deviations, missing requirements, or scope creep, stop and resolve those issues with me first until spec compliance is completely clean before moving to Stage 2.
-2. Stage 2 (`Resilience Auditor`): Only after Stage 1 is fully resolved, spawn the `Resilience Auditor` against the updated diff, because fixing an unhandled edge case, broken invariant, race condition, or security flaw will change the shape of the implementation code. Walk me through its findings, and if any resilience, security, or scaling issues are found, resolve them completely before moving to Stage 3.
-3. Stage 3 (`Quality Auditor`): Only after both spec compliance and runtime resilience are resolved and solid, spawn the `Quality Auditor` against the latest diff to verify our engineering and testing rules across both the implementation and the test suite, and resolve any remaining quality or TDD violations until the code is ready to merge.
-
-At the end of each stage, relay the subagent's findings naturally and transparently in chat rather than dumping a rigid template. Explain the verdict (`BLOCKED`, `NEEDS POLISH`, or `CLEAN & MERGEABLE`), walk through any real bugs, spec deviations, or rule violations clearly, and make sure the current stage is 100% resolved and confirmed by me before spawning the next auditor.
+1. Spawn one isolated `Code Auditor` (`CODE-AUDITOR.md`) against the diff. If I explicitly ask to focus on one narrow angle (such as security or simplicity), include that focus in the prompt.
+2. Do not silently start fixing findings on your own or loop through automated gates. Bring the findings back to me in plain, everyday language that I can follow: what the issue is, why it matters (or why a piece of code looks overengineered), and your recommendation on priority.
+3. Discuss and prioritize together: we decide which items to fix now, which ones to simplify or cut, which ones to defer as an issue (`/issue`), and which ones to intentionally leave as-is.
+4. Only after we agree on what to act on, apply those chosen changes cleanly via `/implement` and verify them via `/proof`.

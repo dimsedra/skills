@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Use when the user asks to review, walk through, or check an incoming pull request, merge request, or branch diff ('review this PR', 'what changed here'). Applies even when the diff is pasted inline or looks quick to summarize from reading it. (For deep multi-subagent audits, use audit instead.)"
+description: "Use when the user asks to review, walk through, or check an incoming pull request, merge request, or branch diff ('review this PR', 'what changed here'). Applies even when the diff is pasted inline or looks quick to summarize from reading it. (For a fresh-eyed third-party audit via an isolated subagent, use audit instead.)"
 ---
 
 # Review

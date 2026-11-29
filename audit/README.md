@@ -1,10 +1,6 @@
 # Audit Skill
 
-Production-grade code review and PR auditing engine that eliminates context bias by dispatching three focused, isolated auditor subagents—either sequentially stage-by-stage or selectively on demand:
-
-1. **Spec Auditor** (`SPEC-AUDITOR.md`): Verifies specification conformance against Intent, Blueprint (`BP-XXX`), and ADRs while blocking unrequested scope creep.
-2. **Resilience Auditor** (`RESILIENCE-AUDITOR.md`): Hunts for unhandled edge cases, broken invariants, race conditions, security vulnerabilities, and scaling bottlenecks (like N+1 queries and unbounded table scans).
-3. **Quality Auditor** (`QUALITY-AUDITOR.md`): Enforces our `Engineering Rules & Directives` across architecture, deep modularity, fail-fast boundary parsing, flat readability, and behavior-driven TDD discipline.
+Fresh-eyed third-party check using an isolated subagent to eliminate session bias and drive human-in-the-loop iteration, rather than running an automated state machine.
 
 ## Install
 
@@ -16,28 +12,23 @@ npx skills add dimsedra/skills --skill audit
 
 ```text
 audit/
-├── SKILL.md               # Primary agent review orchestration & subagent dispatching
-├── SPEC-AUDITOR.md        # Stage 1: Specification & contract compliance protocol
-├── RESILIENCE-AUDITOR.md  # Stage 2: Runtime resilience, security & scalability protocol
-├── QUALITY-AUDITOR.md     # Stage 3: Code quality, engineering rules & TDD protocol
+├── SKILL.md               # Interactive audit workflow & subagent dispatching
+├── BLUEPRINT-AUDITOR.md   # Focused pre-handoff Blueprint sanity check
+├── CODE-AUDITOR.md        # Single-pass fresh-eyed Code Diff diagnostic
 └── README.md
 ```
 
 ## Purpose
 
-Enforces strict production-grade constraints when auditing code:
-- **Zero-Bias Subagent Isolation**: Primary agent dispatches clean, isolated subagent auditors to eliminate confirmation bias.
-- **Sequential Resolve-Before-Advancing Gates**: Runs stages one by one (Spec -> Resilience -> Quality), resolving all findings in the current stage before advancing to the next, or invokes any individual auditor on demand.
-- **Full-Path Grounded Context**: Requires passing the resolved full path to the auditor instruction file, the exact `git diff` command, and full paths to relevant `docs/` intent and blueprint files at every stage.
-- **Evidence-Backed Bug Claims**: Banned from making speculative "ghost bug" claims. Every reported defect must include exact code locations, concrete reproducible trigger scenarios, and system impact.
-- **Calibrated Verdicts**: Clear criteria separating `BLOCKED` (spec drift, crashes, security flaws, fatal scaling bottlenecks, engineering rule violations, or test tampering) from `NEEDS POLISH` and `CLEAN & MERGEABLE`.
+- **Fresh-Eyed Subagent Isolation**: Delegates review to an isolated subagent with bounded file reading so findings are not clouded by main-thread confirmation bias.
+- **Focused Blueprint Sanity Check**: Catches Intent drift, API or function hallucinations against real code, unclear explanations of "How"/method/commits, and scope creep without bloating the plan.
+- **Single-Pass Code Diagnostic**: Inspects plan fidelity, real bugs or runtime risks, and overengineering/bloat in one pass instead of burning tokens across three sequential blocking gates.
+- **Discussion & Prioritization First**: Brings findings back to you in plain language so you and the agent decide together what to fix, simplify, defer, or leave as-is.
 
 ## Usage
 
-Invoke directly whenever reviewing a branch, PR, or diff—either as a full sequential pipeline or targeting a specific stage:
+Run `/audit` after `/implement` or `/proof`, or point it at a specific branch or PR:
 
 ```text
-Please audit this PR: #123
+/audit
 ```
-
-Or simply trigger via `/audit` after delivering `/proof`.

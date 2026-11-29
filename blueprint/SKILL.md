@@ -1,93 +1,90 @@
 ---
 name: blueprint
-description: Use when translating an approved Intent document into a technical blueprint (module boundaries, contracts, and how each will be verified) that the implementing agent follows together with the Intent, whether explicitly invoked or when turning an approved Intent into an implementation plan is the clearest next step.
+description: Use when translating an approved Intent document or aligned direction into a plain, logical implementation plan (how the agent will build it, which method and verification it will use, and planned git commits) that the user can read, verify during /proof, and iterate on.
 ---
 
 # Blueprint
 
-When I ask you to draft or refine a Blueprint, your job is to translate an approved Intent (`docs/intent/`) into a technical spec that an agent can implement without guessing. The Intent says what I want and why. The Blueprint says how we will build it. The implementing agent reads both, so the Blueprint does not restate the Intent. It points back to it.
+When I ask you to draft or refine a Blueprint, treat it as an extension of our conversation: a plain, logical explanation of **how** you will implement what we aligned on (or captured in `docs/intent/`), written so I can easily digest it, verify the finished work against it during `/proof`, and re-verify as we iterate.
 
-The Intent is my domain. The Blueprint is yours: you write it, you follow it while implementing, and you keep it true when reality changes.
+The Intent says what I want and why. The Blueprint is your transparent game plan for how you will build it, without turning it into a rigid contract document or a dense spec wall. If something changes during implementation, I should be able to compare what you built against this plain explanation and immediately ask "wait, why is this different?"
 
-## Start From the Intent
+## Start From the Intent and Keep Scope Honest
 
-Read the Intent first and treat it as the source of truth. Every contract you write must serve a specific part of it: a goal, a boundary, or an invariant. If you cannot point to the part of the Intent a contract serves, it is probably scope creep, so either drop it or raise it with me.
+Read the Intent (or our alignment notes) first and treat it as the source of truth. Every step in the Blueprint must trace back to a goal, boundary, or invariant we agreed on. If you cannot point to what a step serves, it is scope creep, so drop it or raise it with me.
 
-Carry the Intent's non-goals forward explicitly. They tell the implementing agent what not to build, and they are easy to lose once the work turns technical.
+Carry the Intent's non-goals forward explicitly so we never forget what not to build. If the Intent is silent or ambiguous on a product choice the plan needs, do not invent a rule or build for speculative future phases. Bring it back to me through `/align`.
 
-Before presenting, check coverage in both directions: every contract traces back to the Intent, and every goal in the Intent is covered by at least one contract or is openly marked as not covered yet, with the reason. If the Intent is silent or ambiguous on something the design needs, do not fill the gap with your own assumption. Bring it to me through `/align`.
+## Ground Through Research, Avoid Brittle Pointers
 
-## Ground Through Research
+Before writing the plan, consult `/research` (`research/SKILL.md`) until you are sure about the real code and APIs involved:
+- Follow `research/INTERNAL.md` to inspect the actual areas, modules, and patterns we are touching so your plan is grounded in how the codebase really works.
+- Follow `research/EXTERNAL.md` whenever the plan depends on installed libraries, framework APIs, or external tools so you never hallucinate methods or options that do not exist.
 
-Before designing any contracts, consult the `/research` skill (`research/SKILL.md`) and investigate until you are genuinely confident. Never write a Blueprint from a shallow skim or static model memory:
-- Follow `research/INTERNAL.md` to trace the actual code and `docs/` in the areas we are touching: existing files, types, data flows, callers, and patterns. Design against what exists, and follow established patterns rather than inventing new ones.
-- Whenever the Blueprint touches installed dependencies, external APIs, or unfamiliar ecosystem patterns, also follow `research/EXTERNAL.md` so contract inputs, outputs, and failure modes match how those tools actually behave.
+Do not bake brittle implementation pointers into the Blueprint. Avoid line numbers, speculative internal helper names, or rigid low-level signatures for code that does not exist yet. Describe the real areas/modules affected, the observable behavior, and stable boundaries so the Blueprint stays true and readable as implementation evolves.
 
-Check whether the Intent maps to one cohesive module or crosses separate lifecycles (for example a user-facing flow and a background job) that deserve separate Blueprints. If the split is not obvious, align with me before writing.
+## Explain "How" Plainly, With Method and Trackable Commits
 
-## Apply the Engineering Rules Where Design Decides Them
+Write the Blueprint in clear, logical steps that I can read top to bottom without wading through jargon or ticket-ID ceremony. Apply the engineering rules from my global instructions where design actually decides them (clean boundaries, keeping related code together, parsing untrusted inputs at the boundary, failing fast, and avoiding premature abstraction).
 
-Apply the engineering rules from my global instructions (such as `AGENTS.md` or `GEMINI.md`). Read them from that source instead of relying on a summary.
-
-A Blueprint can only honor the rules that are decided at design time: where module boundaries sit, how much each public interface exposes, where untrusted data gets parsed, how failures surface, what gets abstracted and what stays duplicated, and how each capability gets verified. Make those decisions explicit in the contracts. Rules that only exist in written code, such as formatting, nesting depth, or naming, are checked during implementation, `/proof`, and `/audit`, so do not make claims about them here.
-
-Pick the `Method` that fits each contract by consulting the `/method` skill (`method/SKILL.md`) instead of defaulting to test-first for everything: `TDD` when the behavior and boundaries are known upfront, `characterization` when refactoring or migrating existing code while keeping external behavior identical, `test-after` for glue code or exploratory logic, `visual testing` for UI, `design by contract` when strict boundary parsing and runtime invariants are the main concern, or `integration/e2e` when behavior crosses module or I/O boundaries. During implementation, read and follow the matching route file in `method/` for each contract. Pair the method with `Verification`: the concrete check you will actually run and show in `/proof`.
-
-Plan the atomic `Commit` sequence for each contract (for example `test: ...` followed by `feat: ...`). During implementation, commit in those small increments as each step is completed rather than piling everything into one large commit at the end.
+For each step in the plan:
+- Explain in plain, logical terms **how** you will build it and which area or module it touches.
+- Pick the fitting `Method` via `/method` (`method/SKILL.md`) (`tdd`, `characterization`, `test-after`, `visual testing`, `design by contract`, or `integration/e2e`) and briefly explain why that method fits here.
+- State the concrete `Verification` check you will run and show in `/proof`.
+- List the planned atomic `Commit` sequence (such as `test: ...`, `feat: ...`) so git history stays small, readable, and trackable.
 
 ## When Reality Disagrees With the Blueprint
 
-The Blueprint is written before the code, so implementation will sometimes show that a contract does not hold. When that happens, do not quietly work around it. Stop, explain what you found and why the contract no longer fits, and align with me on the change. Update the Blueprint first, then continue building, so the document and the code never drift apart. If the change also contradicts the Intent, the Intent needs my decision before anything else.
+A Blueprint is written before code, so implementation will sometimes show that part of the plan does not hold. When codebase reality conflicts with the agreed scope, architecture, or behavior, do not quietly work around it. Stop, explain what you found, and align with me first. Update the Blueprint so our shared picture stays honest, then continue iterating.
 
 ## File Placement and Format
 
-Tell me the target path before creating or updating a Blueprint. Save it at `docs/blueprint/YYYYMMDD_<module_slug>.md` in snake_case, where the date is the day it was created. When you revise it later, keep the filename and update `last_updated`, so links to it stay stable.
+Tell me the target path before creating or updating a Blueprint. Save it at `docs/blueprint/YYYYMMDD_<module_slug>.md` in snake_case, where the date is the day it was created. When revising later, keep the filename and update `last_updated`.
 
-Contracts and non-goals are required, because the implementing agent, `/proof`, and `/audit` all rely on them. Every other section is optional. Include it only when it helps the implementing agent build correctly.
+Keep the document concise and readable. The implementation plan and non-goals are required; other sections are optional and only included when they make the logic clearer.
 
 ```markdown
 ---
-title: "Blueprint: [Module or Subsystem Name]"
+title: "Blueprint: [Feature or Module Name]"
 type: blueprint
 parent_intent: docs/intent/YYYYMMDD_<slug>.md
 status: Draft
 last_updated: YYYY-MM-DD
 ---
 
-# Blueprint: [Module or Subsystem Name]
+# Blueprint: [Feature or Module Name]
 
-[A short paragraph on how this design serves the Intent, in technical terms.]
+[Short plain-language summary of how this plan delivers the Intent.]
 
-## Current Code (optional)
-How the relevant code works today and the gap between it and the Intent, citing real files.
+## Where Things Stand (optional)
+How the relevant part of the codebase works today and what is missing, without brittle line-number pointers.
 
-## Design (optional)
-Module boundaries, execution flow, and why things live where they do. Add a diagram only if it makes the flow clearer.
+## Approach (optional)
+Key boundaries, flow, and design choices explained simply. Add a diagram only if it genuinely makes the flow easier to follow.
 
-## Contracts
+## Plan
 
-### BP-[MODULE]-001: [Capability name]
+### 1. [Capability or step name]
 - Serves: [the goal, boundary, or invariant in the Intent]
-- Input: [what comes in, and where it gets parsed]
-- Behavior: [what happens, including state changes]
-- Output: [what comes back]
-- Failure: [what can go wrong and how it surfaces]
-- Method: [tdd, characterization, test-after, visual testing, design by contract, integration/e2e]
+- How: [plain, logical explanation of what will be built, which modules/APIs it touches, and how it works]
+- Method: [tdd, characterization, test-after, visual testing, design by contract, or integration/e2e, with a short reason why]
 - Verification: [the concrete check that will be proven in /proof]
-- Commit: [planned atomic commits, e.g. (test: ...), (feat: ...)]
+- Commit: [planned atomic commits, e.g. `test: ...`, `feat: ...`]
 
 ## Non-Goals
-What the implementing agent must not build, carried from the Intent, plus any technical non-goals we agreed on.
+What we are explicitly not building, carried from the Intent plus any agreed technical boundaries.
 
 ## Not Covered Yet (optional)
-Intent goals this Blueprint does not address yet, and why.
+Intent goals deferred to a later iteration, and why.
 ```
 
-Once it is written, do not hand me that raw first-pass draft. First, stress-test it through the Blueprint Audit loop via `/audit` (`audit/SKILL.md`):
+## Sanity-Check Before Handoff
 
-1. Spawn the isolated `Blueprint Auditor` subagent (`audit/BLUEPRINT-AUDITOR.md`), passing full absolute paths to `audit/BLUEPRINT-AUDITOR.md`, the draft Blueprint, the parent Intent, our `Engineering Rules & Directives`, `method/SKILL.md`, and the real codebase files the Blueprint touches.
-2. If the auditor flags an `INTENT_GAP` (an ambiguity, contradiction, or unmade product choice in the Intent itself), stop the loop immediately and bring that question to me via `/align` instead of inventing a product rule on your own.
-3. If the auditor returns `BLOCKED` with real design defects (broken state transitions, missing failure recovery, race conditions, codebase mismatches, shallow module splits, or weak verification plans), fix the Blueprint on disk and run the next audit pass. On Pass 2 and beyond, pass a brief changelog of what earlier passes flagged and how you fixed them so the subagent can trace how your fixes interact and never ping-pongs.
-4. **When to stop (avoid diminishing returns):** Only re-run the auditor when a pass returned `BLOCKED` and required structural changes to the contracts. As soon as a pass returns `CLEAN & READY`, or returns `NEEDS POLISH` with zero `BLOCKER` items (only minor `ADVISORY` notes), apply any worthwhile polish directly to the Blueprint and stop the audit loop immediately without spawning another pass.
+Before presenting a new or substantially revised Blueprint to me, run a single focused check via `Blueprint Auditor` (`audit/BLUEPRINT-AUDITOR.md`, invoked through `/audit`):
 
-Once the Blueprint passes the audit loop, catalog it in `docs/README.md` and present it to me in chat: how you understood the Intent technically, the key design decisions and why, what the audit loop caught and refined, and which part of the Intent each contract covers. Wait for my approval before implementation starts, then set `status` to `Approved`. It is only ready for `/implement` or `/ship` after I approve it.
+1. Pass full absolute paths to `audit/BLUEPRINT-AUDITOR.md`, the draft Blueprint, the parent Intent, our `Engineering Rules & Directives`, `method/SKILL.md`, and the real codebase files the Blueprint references.
+2. This check is strictly a sanity check, not a license to bloat the plan with defensive edge-case walls. It verifies four things: fidelity to the Intent, no hallucinated APIs or functions against the real codebase, transparency (whether the "How", method explanation, and commit plan are plain, non-brittle, and easy for me to follow), and zero scope creep.
+3. If the auditor flags an `INTENT_GAP`, stop and bring that question to me via `/align` instead of inventing a product rule.
+4. Fix any real hallucination, mismatch, brittle detail, unclear explanation, or scope creep directly in the draft. Only run one follow-up check if you had to make structural changes to the plan.
+
+Once the draft is clean, catalog it in `docs/README.md` and present it to me in chat: walk through how you plan to build it, what the sanity check caught (if anything), and how each step maps back to the Intent. Wait for my approval before implementation starts, then set `status` to `Approved`. Once approved, it is ready for `/implement`.
