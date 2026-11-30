@@ -21,14 +21,16 @@ Before writing the plan, consult `/research` (`research/SKILL.md`) until you are
 - Follow `research/INTERNAL.md` to inspect the actual areas, modules, and patterns we are touching so your plan is grounded in how the codebase really works.
 - Follow `research/EXTERNAL.md` whenever the plan depends on installed libraries, framework APIs, or external tools so you never hallucinate methods or options that do not exist.
 
-Do not bake brittle implementation pointers into the Blueprint. Avoid line numbers, speculative internal helper names, or rigid low-level signatures for code that does not exist yet. Describe the real areas/modules affected, the observable behavior, and stable boundaries so the Blueprint stays true and readable as implementation evolves.
+Use your research to verify feasibility, not as a list of internals to dump into the plan. Avoid line numbers, internal helper or component names, SQL column definitions, raw CLI flags, and rigid signatures unless a specific name is part of the product behavior I need to verify. Describe the real areas/modules affected, the observable behavior, and stable boundaries so the Blueprint stays plain, honest, and readable as implementation evolves.
 
 ## Explain "How" Plainly, With Method and Trackable Commits
+
+Before drafting, read `blueprint/EXAMPLE.md` to calibrate tone, length, and level of detail.
 
 Write the Blueprint in clear, logical steps that I can read top to bottom without wading through jargon or ticket-ID ceremony. Apply the engineering rules from my global instructions where design actually decides them (clean boundaries, keeping related code together, parsing untrusted inputs at the boundary, failing fast, and avoiding premature abstraction).
 
 For each step in the plan:
-- Explain in plain, logical terms **how** you will build it and which area or module it touches.
+- Explain in plain, logical terms **how** it will work, the flow of behavior, and which area or module it touches, without turning it into a low-level code walkthrough.
 - Pick the fitting `Method` via `/method` (`method/SKILL.md`) (`tdd`, `characterization`, `test-after`, `visual testing`, `design by contract`, or `integration/e2e`) and briefly explain why that method fits here.
 - State the concrete `Verification` check you will run and show in `/proof`.
 - List the planned atomic `Commit` sequence (such as `test: ...`, `feat: ...`) so git history stays small, readable, and trackable.
