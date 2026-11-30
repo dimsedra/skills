@@ -56,7 +56,7 @@ Run `/setup` in your agent to add the shared engineering baseline, and run `/ref
 
 ## Making It Yours
 
-`/setup` gives you the shared engineering rules and role split, but the real multiplier is adding how you personally like to communicate outside the managed `/setup` block in your `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (how you like concepts explained, your preferred tone and level of detail, and how you explore ideas). Run `/meet` to build your Day 1 baseline through a quick conversation (or write your own section using [`personal/GEMINI.md`](./personal/GEMINI.md) as a reference), then let `/reflect` keep sharpening it from real sessions.
+`/setup` gives you the shared engineering rules and role split, but the real multiplier is adding how you personally like to communicate outside the managed `/setup` block in your `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (how you like concepts explained, your preferred tone and level of detail, and how you explore ideas). Run `/meet` to build your Day 1 baseline through a quick conversation (or write your own section using [`personal/AGENTS.md`](./personal/AGENTS.md) as a reference), then let `/reflect` keep sharpening it from real sessions.
 
 ## License
 
