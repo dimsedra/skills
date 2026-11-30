@@ -2,9 +2,11 @@
 
 [![skills.sh](https://skills.sh/b/dimsedra/skills)](https://skills.sh/b/dimsedra/skills)
 
-Most AI coding setups force you into one of two traps. You either treat chat like a vending machine that spits out 400 lines of code you cannot defend at 2:00 AM, or you adopt a rigid framework that buries your thinking under templates.
+You explain an idea, and the agent builds the wrong thing. You ask why something broke, and it hands you a wall of jargon you cannot follow. You ask a simple question, and it is already editing files before you even share the same picture.
 
-This collection takes a different stance: **the discussion is the engineering.** Your working thoughts are the framework, and talking things through with the agent is how good software gets designed and shipped.
+Most of the time, the problem is not that the agent cannot code. It is that you and the agent never actually thought through the problem together.
+
+This collection starts from a simple premise: **the discussion is the engineering.** You and the agent hold different roles. The agent operates deep in the codebase, while you hold the high-level picture, direction, and decisions. Every skill here exists to keep alignment, plans, debugging, and verification legible to you, so good software gets designed and shipped through clear conversation.
 
 ## Why It Feels Different
 
