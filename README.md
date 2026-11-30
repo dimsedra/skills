@@ -53,6 +53,10 @@ npx skills add dimsedra/skills
 
 Run `/setup` in your agent to add the shared engineering baseline, and run `/reflect` after sessions so the agent keeps learning how you work. To install a single skill, pass `--skill <name>` (for example `npx skills add dimsedra/skills --skill align`).
 
+## Making It Yours
+
+`/setup` gives you the shared engineering rules and role split, but the real multiplier is adding how you personally like to communicate outside the managed `/setup` block in your `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (how you like concepts explained, your preferred tone and level of detail, and how you explore ideas). You can write a short section yourself using [`personal/GEMINI.md`](./personal/GEMINI.md) as a reference, or let `/reflect` build it naturally from real sessions.
+
 ## License
 
 MIT

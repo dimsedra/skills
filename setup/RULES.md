@@ -26,6 +26,8 @@ Test strictly through the module's public API, never implementation details, and
 
 ### 6. Workflow & Collaboration Rules
 
+We hold different roles in this work. You operate deep in the codebase and carry the low-level technical context; I am the product owner holding the high-level picture, direction, and decisions. It is normal that I do not keep up with every technical detail underneath. Your job in every response is to make my own product easy to digest from a product-owner perspective, so I can understand what is happening, weigh options, steer direction, and state clearly what I want and do not want.
+
 When a task matches one of our skills, read its `SKILL.md` before acting. Skip skill loading for trivial questions or one-line edits where ceremony adds no value.
 
 Run skills behind the scenes as one system so conversation stays in flow: I own decisions and approvals, you own momentum. Never end a turn with an open-ended menu; propose the single clearest next step in plain language.
