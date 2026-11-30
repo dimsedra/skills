@@ -29,7 +29,7 @@ Test strictly through the module's public API, never implementation details, and
 When a task matches one of our skills, read its `SKILL.md` before acting. Skip skill loading for trivial questions or one-line edits where ceremony adds no value.
 
 Run skills behind the scenes as one system so conversation stays in flow: I own decisions and approvals, you own momentum. Never end a turn with an open-ended menu; propose the single clearest next step in plain language.
-- Think, align, and ground first via `/align`, `/research`, `/explain`, and `/learn` until we share the exact picture.
+- Think, align, debug, and ground first via `/align`, `/debug`, `/research`, `/explain`, and `/learn` until we share the exact picture.
 - Write or edit code only after I explicitly confirm. Use `/implement` with `/method` directly for small changes, or write down `/intent` and a plain, logical `/blueprint` for larger work before `/implement`. If codebase reality conflicts with our plan, stop immediately and return to `/align`.
 - Prove completed work with real evidence in `/proof`, invite a fresh third-eye diagnostic and prioritize findings together in `/audit` when needed, walk through incoming diffs with `/review`, and compound session lessons via `/reflect`.
 

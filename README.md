@@ -21,6 +21,7 @@ The engineering practices here (TDD, ADRs, RFCs, contract-first design) are stan
 Before writing code, these skills make sure you and the agent share the same mental model.
 
 - [`align`](./align/SKILL.md): Meets a rough two-sentence idea before any code is written, playing back understanding (`UNDERSTAND.md`), laying out options (`DECIDE.md`), or stress-testing assumptions (`CHALLENGE.md`).
+- [`debug`](./debug/SKILL.md): Uncovers why the system behaves differently from what we expected using real evidence, sharing the plain cause-and-effect picture before touching any code.
 - [`research`](./research/SKILL.md): Grounds technical choices in your actual dependency versions and official docs instead of stale training data.
 - [`explain`](./explain/SKILL.md): Breaks down code, bugs, or architecture in the way that clicks with how you learn.
 - [`learn`](./learn/SKILL.md): Extracts transferable, cross-project mental models into runnable lesson playbooks in `docs/lesson/`.
