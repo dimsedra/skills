@@ -1,6 +1,13 @@
-# Agent Skills
-
-[![skills.sh](https://skills.sh/b/dimsedra/skills)](https://skills.sh/b/dimsedra/skills)
+<div align="center">
+  <h1>Agent Skills</h1>
+  <p>by <a href="https://github.com/dimsedra">dimsedra</a></p>
+  <p><strong>Skills that turn your coding agent into a thinking partner, not just a code generator.</strong></p>
+  <p>
+    <a href="https://skills.sh/b/dimsedra/skills">
+      <img src="https://skills.sh/b/dimsedra/skills" alt="skills.sh" />
+    </a>
+  </p>
+</div>
 
 You explain an idea, and the agent builds the wrong thing. You ask why something broke, and it hands you a wall of jargon you cannot follow. You ask a simple question, and it is already editing files before you even share the same picture.
 
@@ -20,24 +27,24 @@ The engineering practices here (TDD, ADRs, RFCs, contract-first design) are stan
 
 Before writing code, these skills make sure you and the agent share the same mental model.
 
+- [`meet`](./meet/SKILL.md): Runs a short Day 1 introduction to learn how you think, communicate, and make decisions, saving your personal baseline to your global instruction file outside the `/setup` block.
 - [`align`](./align/SKILL.md): Meets a rough two-sentence idea before any code is written, playing back understanding (`UNDERSTAND.md`), laying out options (`DECIDE.md`), or stress-testing assumptions (`CHALLENGE.md`).
-- [`debug`](./debug/SKILL.md): Uncovers why the system behaves differently from what we expected using real evidence, sharing the plain cause-and-effect picture before touching any code.
 - [`research`](./research/SKILL.md): Grounds technical choices in your actual dependency versions and official docs instead of stale training data.
+- [`debug`](./debug/SKILL.md): Uncovers why the system behaves differently from what we expected using real evidence, sharing the plain cause-and-effect picture before touching any code.
 - [`explain`](./explain/SKILL.md): Breaks down code, bugs, or architecture in the way that clicks with how you learn.
 - [`learn`](./learn/SKILL.md): Extracts transferable, cross-project mental models into runnable lesson playbooks in `docs/lesson/`.
-- [`meet`](./meet/SKILL.md): Runs a short Day 1 introduction to learn how you think, communicate, and make decisions, saving your personal baseline to your global instruction file outside the `/setup` block.
 - [`reflect`](./reflect/SKILL.md): Reviews the full session (reading the local transcript when available) and saves confirmed personal working preferences to your global instruction file and recurring project patterns or gotchas to your project-level `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 
 ## Build and Iterate
 
 Once the picture is clear, execution stays transparent and human-in-the-loop. Small changes go straight from `/align` to `/implement`; larger work uses `/intent` and `/blueprint` so you can follow the logic and catch drift early.
 
-- [`method`](./method/SKILL.md): Picks the right engineering discipline for the job (`TDD`, `characterization`, `test-after`, `design by contract`, `integration/e2e`, or browser `visual testing`) and builds in small increments.
 - [`intent`](./intent/SKILL.md): Captures what you want, why, and what to avoid in `docs/intent/` when a feature is too large for chat alone.
 - [`blueprint`](./blueprint/SKILL.md): Explains "How" the agent will implement your Intent in plain, logical terms, along with chosen methods, verification checks, and trackable git commits, sanity-checked for Intent fidelity, hallucinations, and scope creep.
 - [`implement`](./implement/SKILL.md): Steps through the approved Blueprint or aligned change via `/method`, committing atomically and stopping to `/align` if codebase reality conflicts with the plan.
-- [`audit`](./audit/SKILL.md): Brings a fresh third-eye subagent check on demand (catching drift, real bugs, and overengineering/bloat) so you and the agent can discuss, prioritize, and iterate together rather than running an autonomous fix loop.
+- [`method`](./method/SKILL.md): Picks the right engineering discipline for the job (`TDD`, `characterization`, `test-after`, `design by contract`, `integration/e2e`, or browser `visual testing`) and builds in small increments.
 - [`proof`](./proof/SKILL.md): Verifies completed work in chat using real terminal output and test runs, owning up plainly to anything missed or untested.
+- [`audit`](./audit/SKILL.md): Brings a fresh third-eye subagent check on demand (catching drift, real bugs, and overengineering/bloat) so you and the agent can discuss, prioritize, and iterate together rather than running an autonomous fix loop.
 - [`review`](./review/SKILL.md): Applies the same evidence-first walkthrough to incoming pull requests and branch diffs.
 - [`pr`](./pr/SKILL.md): Turns branch diffs and commits into a reviewer-ready pull request description that follows the repository's PR templates and conventions.
 
