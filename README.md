@@ -25,6 +25,7 @@ Before writing code, these skills make sure you and the agent share the same men
 - [`research`](./research/SKILL.md): Grounds technical choices in your actual dependency versions and official docs instead of stale training data.
 - [`explain`](./explain/SKILL.md): Breaks down code, bugs, or architecture in the way that clicks with how you learn.
 - [`learn`](./learn/SKILL.md): Extracts transferable, cross-project mental models into runnable lesson playbooks in `docs/lesson/`.
+- [`meet`](./meet/SKILL.md): Runs a short Day 1 introduction to learn how you think, communicate, and make decisions, saving your personal baseline to your global instruction file outside the `/setup` block.
 - [`reflect`](./reflect/SKILL.md): Reviews the full session (reading the local transcript when available) and saves confirmed personal working preferences to your global instruction file and recurring project patterns or gotchas to your project-level `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 
 ## Build and Iterate
@@ -55,7 +56,7 @@ Run `/setup` in your agent to add the shared engineering baseline, and run `/ref
 
 ## Making It Yours
 
-`/setup` gives you the shared engineering rules and role split, but the real multiplier is adding how you personally like to communicate outside the managed `/setup` block in your `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (how you like concepts explained, your preferred tone and level of detail, and how you explore ideas). You can write a short section yourself using [`personal/GEMINI.md`](./personal/GEMINI.md) as a reference, or let `/reflect` build it naturally from real sessions.
+`/setup` gives you the shared engineering rules and role split, but the real multiplier is adding how you personally like to communicate outside the managed `/setup` block in your `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (how you like concepts explained, your preferred tone and level of detail, and how you explore ideas). Run `/meet` to build your Day 1 baseline through a quick conversation (or write your own section using [`personal/GEMINI.md`](./personal/GEMINI.md) as a reference), then let `/reflect` keep sharpening it from real sessions.
 
 ## License
 
