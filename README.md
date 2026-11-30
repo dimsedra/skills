@@ -8,15 +8,13 @@ Most of the time, the problem is not that the agent cannot code. It is that you 
 
 This collection starts from a simple premise: **the discussion is the engineering.** You and the agent hold different roles. The agent operates deep in the codebase, while you hold the high-level picture, direction, and decisions. Every skill here exists to keep alignment, plans, debugging, and verification legible to you, so good software gets designed and shipped through clear conversation.
 
-## Why It Feels Different
+## How It Works
 
-A skill is not a plugin with special powers. It is plain text loaded into the same stream as your chat: an extension of your prompt. And project documentation in `docs/` is an extension of your conversation, kept on disk only when the work is worth remembering across sessions. Because the agent reads the skill and your words in one voice, writing skills like corporate SOPs makes the agent perform compliance instead of thinking with you.
+A skill is not a plugin with special powers. It is plain text loaded into the same stream as your chat, an extension of your prompt. Project documentation works the same way: an extension of your conversation, kept on disk only when the work is worth remembering across sessions.
 
-So the collection splits into two registers:
-- **Collaboration skills** are written in first-person dialogue (`personal/WRITING.md`) so the agent stays present as a thinking partner.
-- **Verification skills** stay strictly procedural, because proof should be checkable and mechanical, not improvised.
+Because the agent reads a skill and your words in one stream, it mirrors the tone of what it loads. A stiff, form-heavy prompt produces stiff, checkbox replies, while a skill written like a real conversation keeps the agent direct, present, and human. That is why these skills are engineered for natural collaboration: you talk through ideas, trade-offs, and bugs like colleagues across a desk, while testing and verification stay concrete and evidence-based when it is time to prove the work.
 
-The engineering practices here (TDD, ADRs, RFCs, contract-first design) are standard craft. What actually compounds is the collaboration half: knowledge about how you think and work, built from real sessions rather than theory.
+The engineering practices here (TDD, ADRs, RFCs, contract-first design) are standard craft. What compounds over time is the collaboration itself: the agent learns how you think and communicate through onboarding and reflection, so every session feels more like working with a partner who already knows your rhythm.
 
 ## Think Together
 
