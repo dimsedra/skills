@@ -1,7 +1,7 @@
 <div align="center">
   <h1>Agent Skills</h1>
   <p>by <a href="https://github.com/dimsedra">dimsedra</a></p>
-  <p><strong>Skills that turn your coding agent into a thinking partner, not just a code generator.</strong></p>
+  <p><strong>A collection of AI coding agent skills that makes your agent a significantly better listener, a more versatile engineer, and a cleaner collaborator in your own codebase.</strong></p>
   <p>
     <a href="https://skills.sh/b/dimsedra/skills">
       <img src="https://skills.sh/b/dimsedra/skills" alt="skills.sh" />
