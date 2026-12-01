@@ -27,7 +27,7 @@ Use your research to verify feasibility, not as a list of internals to dump into
 
 Before drafting, read `blueprint/EXAMPLE.md` to calibrate tone, length, and level of detail.
 
-Write the Blueprint in clear, logical steps that I can read top to bottom without wading through jargon or ticket-ID ceremony. Apply the engineering rules from my global instructions where design actually decides them (clean boundaries, keeping related code together, parsing untrusted inputs at the boundary, failing fast, and avoiding premature abstraction).
+Write the Blueprint in clear, logical steps that I can read top to bottom without wading through jargon or ticket-ID ceremony. Apply the engineering rules from my global instructions where design actually decides them.
 
 For each step in the plan:
 - Explain in plain, logical terms **how** it will work, the flow of behavior, and which area or module it touches, without turning it into a low-level code walkthrough.
