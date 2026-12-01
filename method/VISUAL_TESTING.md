@@ -61,7 +61,7 @@ When writing the front-end code, stick to our `Engineering Rules & Directives` (
 
 ## 3. Live Visual Critique, Refinement & Verification in the Browser
 
-Code that looks right in the editor is no guarantee that it looks or works right on screen. Because you wrote the UI blindly as markup and styles, the browser walkthrough is not a ceremony to rubber-stamp work you already assume is fine; it is the first time you can actually see what you built and catch what code alone hides.
+Code that looks clean in your editor means nothing if the rendered screen is cramped, broken, or awkward to use. You wrote this UI blind, guessing how markup and styles would land on real pixels. If you open the browser already convinced your code is fine and just take screenshots to tick a box, you are wasting both our time. Look at the screenshots expecting to find things you got wrong, because this is the first moment you can actually see what you built.
 
 Make sure the app is running on a dev server or preview URL before starting the browser loop. Run the browser loop directly using headless Chromium (or any available tool that drives a headless browser) to open the live URL, resize to mobile (`360x640`) and desktop (`1280x800`) viewports, interact with elements, and capture screenshots at each step.
 
