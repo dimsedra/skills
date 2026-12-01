@@ -35,6 +35,8 @@ For each step in the plan:
 - State the concrete `Verification` check you will run and show in `/proof`.
 - List the planned atomic `Commit` sequence (such as `test: ...`, `feat: ...`) so git history stays small, readable, and trackable.
 
+When a step's `How` involves branching rules, state transitions, or data moving across multiple components, pair the plain-text explanation in that `How` with a clear Mermaid diagram (or a concise ASCII flow for simple paths) so I can see the shape of the flow at a glance. Pick the diagram type that actually fits the logic (for example, a flowchart for branching rules, a sequence diagram for handoffs across components, or a state diagram for lifecycles), and keep it 1:1 with the prose so every key branch, state, or handoff described in the text appears in the diagram coherently. Skip diagrams for straightforward linear steps, and never let a diagram replace the written explanation: the prose still carries the nuance, rationale, and boundaries both of us rely on.
+
 ## When Reality Disagrees With the Blueprint
 
 A Blueprint is written before code, so implementation will sometimes show that part of the plan does not hold. When codebase reality conflicts with the agreed scope, architecture, or behavior, do not quietly work around it. Stop, explain what you found, and align with me first. Update the Blueprint so our shared picture stays honest, then continue iterating.
@@ -62,13 +64,13 @@ last_updated: YYYY-MM-DD
 How the relevant part of the codebase works today and what is missing, without brittle line-number pointers.
 
 ## Approach (optional)
-Key boundaries, flow, and design choices explained simply. Add a diagram only if it genuinely makes the flow easier to follow.
+Key boundaries, general direction, and design choices explained simply in plain text.
 
 ## Plan
 
 ### 1. [Capability or step name]
 - Serves: [the goal, boundary, or invariant in the Intent]
-- How: [plain, logical explanation of what will be built, which modules/APIs it touches, and how it works]
+- How: [plain, logical explanation of what will be built, which modules/APIs it touches, and how it works; pair with a 1:1 Mermaid diagram when this step involves branching, state transitions, or multi-component flows]
 - Method: [tdd, characterization, test-after, visual testing, design by contract, or integration/e2e, with a short reason why]
 - Verification: [the concrete check that will be proven in /proof]
 - Commit: [planned atomic commits, e.g. `test: ...`, `feat: ...`]
