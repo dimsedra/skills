@@ -39,7 +39,7 @@ Before writing code, match surrounding libraries and patterns. Keep diffs minima
 
 ## UI Design & Front-End Philosophy
 
-For any front-end UI, styling, layout, or component work, strictly invoke and follow `/method` (`method/VISUAL_TESTING.md`): enforce brand grounding and obtain approval on `docs/design/brand.md` (SOT) before coding, and verify the user flows in a real browser with screenshots at every step across mobile and desktop viewports (inline for quick UI fixes, or by dispatching an isolated Visual QA subagent reading the full path to `VISUAL_TESTING.md` for new screens, multi-step flows, and Blueprint contracts) to evaluate UI/UX, brand adherence, and visual slop before declaring work done.
+For any front-end UI, styling, layout, or component work, strictly invoke and follow `/method` (`method/VISUAL_TESTING.md`): enforce brand grounding and obtain approval on `docs/design/brand.md` (SOT) before coding, and verify the user flows directly in a real browser with screenshots at every step across mobile and desktop viewports, critically inspecting UI/UX, flows, brand adherence, and visual slop (never as a rubber-stamp ceremony) before declaring work done.
 
 ## Technical Documentation, Specifications & Planning
 

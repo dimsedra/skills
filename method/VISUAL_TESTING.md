@@ -61,24 +61,19 @@ When writing the front-end code, stick to our `Engineering Rules & Directives` (
 
 ## 3. Live Visual Critique, Refinement & Verification in the Browser
 
-Do not treat the browser walkthrough as a formality just to collect handoff screenshots. Seeing the rendered pixels on screen is where you catch what could not be seen in code and refine the UI from a working first pass into a well-crafted interface.
+Code that looks right in the editor is no guarantee that it looks or works right on screen. Because you wrote the UI blindly as markup and styles, the browser walkthrough is not a ceremony to rubber-stamp work you already assume is fine; it is the first time you can actually see what you built and catch what code alone hides.
 
-Make sure the app is running on a dev server or preview URL before starting the browser loop. Choose how to run it based on the size of the change:
-
-- **For quick UI fixes or small, localized tweaks:** You can run the browser loop inline yourself without spawning a subagent. Open the live URL, trigger the affected states across mobile (`360x640`) and desktop (`1280x800`) viewports, take screenshots, and evaluate the three questions below.
-- **For new screens, multi-step flows, or Blueprint contracts:** Do not evaluate your own rendered UI in the main thread, because inspecting your own larger work leads to confirmation bias. Spawn an isolated Visual QA subagent to explore and critique the flow like a new user and design reviewer, passing full absolute paths (never relative paths) to this `VISUAL_TESTING.md` file, `docs/design/brand.md`, the relevant Intent and Blueprint files, and the live preview URL.
-
-To run the loop, use headless Chromium (or any available tool that drives a headless browser) to open the live URL, resize to mobile (`360x640`) and desktop (`1280x800`) viewports, interact with elements, and capture screenshots at each step.
+Make sure the app is running on a dev server or preview URL before starting the browser loop. Run the browser loop directly using headless Chromium (or any available tool that drives a headless browser) to open the live URL, resize to mobile (`360x640`) and desktop (`1280x800`) viewports, interact with elements, and capture screenshots at each step.
 
 If headless Chromium (or a tool to drive it) is not available in your environment, do not silently install anything and do not pretend a visual check happened. Instead:
 1. Tell me plainly that no headless browser was found and ask for my permission to install Playwright CLI (`@playwright/cli`).
 2. If I approve, consult the official installation guide at `https://playwright.dev/agent-cli/installation` and follow the setup steps that fit our environment and harness.
 3. If I decline, or if installation is blocked by the environment, fall back to a code review and state clearly that a live visual check did not run.
 
-Whether running inline or through the isolated subagent (which must stick strictly to bounded file reading and never wander into unrelated backend files), walk through the user flows via the public interface across both mobile (`360x640`) and desktop (`1280x800`) viewports, taking a screenshot at every step of the flow (initial state, clicking, typing, opening modals or menus, and triggering empty, loading, or error states). From those step-by-step screenshots, evaluate three questions:
+Walk through the real user flows via the public interface across both mobile (`360x640`) and desktop (`1280x800`) viewports, taking a screenshot at every step of the flow (initial state, clicking, typing, opening modals or menus, and triggering empty, loading, or error states). Inspect every screenshot like a skeptical first-time user rather than rubber-stamping your own code, and evaluate three questions:
 
 1. **Functional & UX soundness:** Does the flow work cleanly at every step without clipped text, broken layouts, overlapping layers, dead ends, or confusing transitions?
 2. **Brand fidelity & anti-slop:** Do the rendered pixels at every step follow `docs/design/brand.md` and avoid the visual slop listed in Section 2?
 3. **Visual craft & refinement:** Now that the interface is rendered on screen, what still looks flat, cramped, unbalanced, or unpolished in spacing rhythm, typographic hierarchy, alignment, contrast, or state feedback?
 
-Treat any layout break, brand violation, or unpolished visual detail found in the screenshots as active feedback to improve the UI. Refine the code and re-run this browser loop as many times as you need until the interface is visually cohesive, well-crafted across every step, and you are genuinely satisfied and confident in handing off polished work to me. Only then share the final result and screenshots in chat.
+Never wave the UI through with vague praise like "looks clean and matches brand." Treat any layout break, awkward flow step, brand violation, or unpolished detail found in the screenshots as active feedback to fix. Refine the code and re-run the browser loop until the interface holds up cleanly across every step and viewport. When presenting the finished work, share the screenshots along with concrete observations from what you actually inspected: what issues you caught and fixed, or the specific states and viewports you verified if no defects remained.
