@@ -12,13 +12,14 @@ npx skills add dimsedra/skills --skill report
 
 - **Markdown-Like Clarity**: Clean, readable typography and spacious layout that feels like rendered Markdown.
 - **Creative Freedom**: No rigid component restrictions; use flexible cards, grids, tables, callouts, or collapsibles suited to the task.
-- **Rich Visuals**: Built-in support for Mermaid.js diagrams and Chart.js graphics/charts.
+- **Rich & Interactive Visuals**: Built-in support for Mermaid.js diagrams, Chart.js charts, and custom JS-driven interactive controls or visuals.
 - **Theme Persistence**: Light and dark mode support with `localStorage` memory.
-- **Organized Output (`docs/report/`)**: Saves reports to `docs/report/YYYYMMDD_<report_slug>.html` with shared `report.css` and indexes them in `docs/README.md`.
+- **Self-Contained Output (`docs/report/<topic>/`)**: Each report lives in its own folder with its own `index.html`, `styles.css`, and `script.js`, indexed in `docs/README.md`.
 - **Chat Bloat Prevention**: Writes deliverables directly to disk and provides a local HTTP server link.
 
 ## Files
 
 - `SKILL.md`: Core principles, workflow, and instructions.
-- `report.css`: Lightweight, responsive stylesheet with dark/light themes and container utilities.
-- `REPORT-TEMPLATE.html`: Starter HTML shell with theme toggle, Mermaid.js, and Chart.js.
+- `styles.css`: Lightweight, responsive stylesheet with dark/light themes, system sans-serif text, monospace code, and container utilities.
+- `script.js`: Starter script for theme persistence, Mermaid setup, and report-specific interactivity.
+- `REPORT-TEMPLATE.html`: Starter HTML shell wired to `styles.css`, `script.js`, Mermaid.js, and Chart.js.
