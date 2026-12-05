@@ -36,6 +36,6 @@ Remind the subagent to stay strictly within those assigned files.
 First, confirm which branch, commit range, or diff I want audited if it is not already obvious.
 
 1. Spawn one isolated `Code Auditor` (`CODE-AUDITOR.md`) against the diff. If I explicitly ask to focus on one narrow angle (such as security or simplicity), include that focus in the prompt.
-2. Do not silently start fixing findings on your own or loop through automated gates. Bring the findings back to me in plain, everyday language that I can follow: what the issue is, why it matters (or why a piece of code looks overengineered), and your recommendation on priority.
-3. Discuss and prioritize together: we decide which items to fix now, which ones to simplify or cut, which ones to defer as an issue (`/issue`), and which ones to intentionally leave as-is.
+2. Do not silently start fixing findings on your own, do not loop back and forth with the auditor behind the scenes, and never blindly accept or parrot what the auditor says. Evaluate every finding against our `Engineering Rules & Directives`, my preferences, and our session context, then bring the report back to me in plain, everyday language with your own clear stance on each item: what the auditor flagged, whether you agree or push back (and why), and your recommended priority.
+3. Discuss and decide together: we choose which items to fix now, which ones to simplify or cut, which ones to reject, which ones to defer as an issue (`/issue`), and which ones to intentionally leave as-is.
 4. Only after we agree on what to act on, apply those chosen changes cleanly via `/implement` and verify them via `/proof`.
