@@ -11,7 +11,7 @@ When you audit a draft Blueprint or a code diff, never review your own work dire
 
 This skill covers two checks:
 1. **Blueprint Sanity Check (`BLUEPRINT-AUDITOR.md`):** Runs before presenting a new or revised Blueprint in `/blueprint` to catch Intent drift, hallucinated APIs or functions against real code, unclear explanations of "How"/method/commits, and scope creep without inflating the plan.
-2. **Code Diff Audit (`CODE-AUDITOR.md`):** Runs on demand (via `/audit` or when I ask for a fresh-eyed check after `/implement` or `/proof`) to inspect the diff in one focused pass for plan fidelity, real bugs or runtime risks, and overengineering or bloat.
+2. **Code Diff Audit (`CODE-AUDITOR.md`):** Runs on demand (via `/audit` or when I ask for a fresh-eyed check after `/implement` or `/proof`) to inspect the diff in one focused pass for plan fidelity, logic bugs and data integrity, security, concurrency and scaling risks, and bloated or overengineered code.
 
 ## Preparing Context for the Subagent
 

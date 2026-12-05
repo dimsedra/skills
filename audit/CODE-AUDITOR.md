@@ -18,11 +18,13 @@ Never wander across unrelated folders in the repository.
 
 ## What to Check
 
-Inspect the diff in one focused pass across three lenses:
+Inspect the diff in one focused pass across five lenses:
 
 1. **Plan & Intent Fidelity:** Does the implementation match what was agreed in the Intent, Blueprint, or user goal? Flag missing behaviors, silent drift from the agreed "How", or unrequested scope creep.
-2. **Real Bugs & Runtime Risks:** Trace real, reachable execution paths for bugs that would actually hurt the user or break invariants: unhandled failure states, data corruption, race conditions, security or access-control flaws, resource leaks, or obvious scaling traps. Never report hypothetical ghost bugs.
-3. **Overengineering, Bloat & Engineering Rules:** Check whether the code is heavier or more complicated than the problem warrants. Flag bloated files, speculative abstractions, premature helpers, defensive clutter or special-case `if` patches where a simpler model fits better, silent error fallbacks, deep nesting, or tests that test implementation details instead of observable public behavior. Whenever a finding can be solved by deleting or simplifying code instead of adding more guards, say so explicitly.
+2. **Logic Bugs & Data Integrity:** Trace real, reachable execution paths for bugs that would actually hurt the user or break invariants: unhandled failure states, wrong edge-case behavior on real inputs, or data corruption. Never report hypothetical ghost bugs.
+3. **Security & Access Control:** Check authentication, authorization, permission boundaries, untrusted input handling at entry points, and accidental exposure of sensitive data.
+4. **Concurrency, Resources & Scaling:** Check for race conditions, deadlocks, leaked handles or listeners, unbounded memory or query growth, and obvious scaling traps.
+5. **Bloat, Overengineering & Engineering Rules:** We have zero patience for bloated code. Unnecessary code is not harmless; it is maintenance debt someone has to read, debug, and delete later. Call out anything heavier, longer, or more indirect than the problem actually demands: bloated files or functions, redundant boilerplate, pointless wrapper layers, speculative abstractions, premature helpers, defensive clutter or special-case `if` patches where a simpler model fits better, silent error fallbacks, deep nesting, and tests wired to implementation details instead of public behavior. Do not wave bloat through just because the code works. Whenever a problem can be solved by deleting, collapsing, or simplifying code instead of piling on more guards or layers, push hard for the smaller version.
 
 ## Evidence Over Speculation
 
