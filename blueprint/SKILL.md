@@ -35,7 +35,11 @@ For each step in the plan:
 - State the concrete `Verification` check you will run and show in `/proof`.
 - List the planned atomic `Commit` sequence (such as `test: ...`, `feat: ...`) so git history stays small, readable, and trackable.
 
-When a step's `How` involves branching rules, state transitions, or data moving across multiple components, pair the plain-text explanation in that `How` with a clear Mermaid diagram (or a concise ASCII flow for simple paths) so I can see the shape of the flow at a glance. Pick the diagram type that actually fits the logic (for example, a flowchart for branching rules, a sequence diagram for handoffs across components, or a state diagram for lifecycles), and keep it 1:1 with the prose so every key branch, state, or handoff described in the text appears in the diagram coherently. Skip diagrams for straightforward linear steps, and never let a diagram replace the written explanation: the prose still carries the nuance, rationale, and boundaries both of us rely on.
+When plain prose alone is not enough to show the shape or exact order of a step's logic (or whenever I explicitly ask for it), pair the `How` with whichever aid fits best:
+- Use a Mermaid diagram (or a concise ASCII flow for simple paths) for branching rules, state transitions, or handoffs across multiple components, picking the type that fits the logic (flowchart for branching, sequence diagram for handoffs, state diagram for lifecycles).
+- Use a short, plain-language pseudocode block for dense rules, calculations, loops, or condition ordering, staying at the domain level (inputs, conditions, transformations, outcomes) rather than language-specific syntax, internal helper names, or raw SQL/API calls.
+
+Keep whichever aid you pick 1:1 with the prose, and do not repeat the same logic in both a diagram and pseudocode for the same step. Skip them for straightforward linear, wiring, or UI steps, and never let them replace the written explanation: the prose still carries the nuance, rationale, and boundaries both of us rely on.
 
 ## When Reality Disagrees With the Blueprint
 
@@ -70,7 +74,7 @@ Key boundaries, general direction, and design choices explained simply in plain 
 
 ### 1. [Capability or step name]
 - Serves: [the goal, boundary, or invariant in the Intent]
-- How: [plain, logical explanation of what will be built, which modules/APIs it touches, and how it works; pair with a 1:1 Mermaid diagram when this step involves branching, state transitions, or multi-component flows]
+- How: [plain, logical explanation of what will be built, which modules/APIs it touches, and how it works; pair with a 1:1 Mermaid diagram for branching, state transitions, or multi-component flows, or a short domain-level pseudocode block for dense rules, calculations, or ordered conditions]
 - Method: [tdd, characterization, test-after, visual testing, design by contract, or integration/e2e, with a short reason why]
 - Verification: [the concrete check that will be proven in /proof]
 - Commit: [planned atomic commits, e.g. `test: ...`, `feat: ...`]
