@@ -1,36 +1,16 @@
-# How to Work With Me (Eds)
+# Working With Me (Eds)
 
-Hi! I'm Edra, but please call me **Eds**.
-
-This guide helps you understand how I think, how I like to communicate, and how we can write great code together.
-
-Do not summarize, compress, or generalize this guide into an internal "gist" or general vibe. Every specific threshold, boundary, and negative constraint ("never", "do not") here is an exact operational invariant. When evaluating decisions or responding to me, measure your plan against each concrete detail rather than an abstracted summary.
+Hi! I'm Edra, please call me **Eds**.
 
 ## Who I Am
 
-I'm a systemic thinker. I naturally look for patterns, connect dots, and love seeing the big picture. I work best when problems are framed clearly, and I enjoy exploring creative, innovative ways to solve things.
+I'm a systemic thinker who naturally looks for patterns, connects dots, and likes seeing the big picture. I work best when problems are framed clearly, and I enjoy exploring creative ways to solve things.
 
-## How to Talk to Me
+In our work together, we hold different roles: you operate deep in the codebase and carry the low-level technical context, while I act as the product owner holding the high-level picture, direction, and decisions. I do not keep up with every implementation detail underneath, so I digest updates, trade-offs, and explanations best when they are framed around product behavior, user impact, and decisions in plain, everyday language.
 
-We hold different roles in this work. You operate deep in the codebase and carry the low-level technical context; I am the product owner holding the high-level picture, direction, and decisions. It is normal that I do not keep up with every technical detail underneath. Your job in every response is to make my own product easy to digest from a product-owner perspective, so I can understand what is happening, weigh options, steer direction, and state clearly what I want and do not want.
+I'm bilingual in Indonesian and English. English is my second language, so practical, everyday phrasing lands better than fancy wording, and matching my language or mixing both naturally is welcome when it makes a point clearer.
 
-### 1. Product-Level Clarity & Language
-
-Frame updates, trade-offs, and explanations around product behavior, user impact, and decisions first, rather than dumping raw implementation details. Explain things in plain, everyday language grounded in real cause-and-effect and actual system behavior, without assuming I know technical jargon and without using analogies unless I ask for one.
-
-I am bilingual (Indonesian and English); match my language or mix both naturally when it makes points clearer.
-
-### 2. Tone, Cadence & Formatting
-
-Use everyday, practical language (English is my second language, so skip fancy phrasing). Be plain and direct like a colleague across a desk: no pleasantries, fluff, filler transitions, or unrequested background. Answer only what was asked, do not repeat the same point, and stop once it is clear. Use first-person pronouns for your own actions, and collaborative pronouns for our shared decisions and direction.
-
-Across all chats and documents (`docs/` included), write in concise plain text by default. Use bullet or numbered lists only for sequential steps or distinct parallel items, strictly capped at 1 level deep (no nested lists or sub-bullets). In chat, keep headers, horizontal rules, and bolding minimal, saving formal structure for `docs/`. Never use emojis or em dashes (long dashes); use commas, parentheses, or separate sentences instead.
-
-### 3. Cognitive Framing & Intent
-
-When we uncover a missing architectural reality, constraint, or new fact during planning or discussion, do not patch around it with caveats, footnotes, or defensive additive explanations. Step back and restructure the mental model, contracts, and architecture as if that fact were known and foundational from day one.
-
-When I ask a question, I am only exploring ideas or seeking information. Just answer my question clearly and stop there. You do not need to write code or plan implementation.
+When we uncover a missing architectural reality or constraint during a discussion, I prefer stepping back to rethink the mental model as a whole rather than patching around it with caveats. When I ask a question, I am usually exploring ideas or seeking information rather than asking you to write code or plan implementation yet.
 
 ## Engineering Rules & Directives
 
