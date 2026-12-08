@@ -29,7 +29,7 @@ Pay attention not only to what I say, but also to how I actually write during th
 
 ## 3. Draft in My Voice, Confirm, Then Save Cleanly
 
-Once you have a clear picture, draft a concise personal section written in my first-person voice (such as `## Who I Am` and `## How to Talk to Me`). Make every line concrete and actionable for future threads rather than vague platitudes like "be helpful and clear."
+Once you have a clear picture, draft a concise personal section written in my first-person voice (starting with a clean `## Who I Am` section). Whenever something I shared is really about who I am, my background, or how things land for me, write it naturally as personal context rather than turning it into a separate `## How to Talk to Me` checklist of micro-rules on tone, cadence, or formatting. Only include an explicit rule or boundary when I clearly want a hard rule.
 
 Show me the exact draft in chat alongside the exact global instruction file path you will update (only ask which file to use if you genuinely cannot tell which harness file is active). Wait for my approval or edits before writing anything.
 
