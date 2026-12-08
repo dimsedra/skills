@@ -57,7 +57,7 @@ Keep the interface easy to read and navigate with a low cognitive barrier. Unles
 - Hiding the native cursor, scroll-jacking, using a horizontal-scroll gallery as the only layout idea, or adding multi-second loaders without need.
 - Overly rounded components, weak visual hierarchy with competing focal points, or cramped, tightly packed layouts with no breathing room.
 
-When writing the front-end code, stick to our `Engineering Rules & Directives` (`~/.gemini/GEMINI.md` or `~/.config/opencode/AGENTS.md`): keep markup, styling, and UI logic co-located in deep component files, do not extract micro-components until a pattern repeats at least 3 times, keep control flow flat without boolean prop traps, and do not write unit tests for UI rendering, layout, or styling.
+When writing the front-end code, stick to our `Engineering Rules & Directives` (`~/.gemini/GEMINI.md` or `~/.config/opencode/AGENTS.md`): keep markup, styling, and UI logic co-located in deep component files, avoid premature micro-components until a pattern genuinely repeats, keep control flow flat and readable, and do not write unit tests for UI rendering, layout, or styling.
 
 ## 3. Live Visual Critique, Refinement & Verification in the Browser
 

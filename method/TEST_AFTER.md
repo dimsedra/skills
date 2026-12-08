@@ -8,7 +8,7 @@ Use `test-after` only when a contract involves glue code, orchestration wiring, 
 
 ## How to Execute
 
-1. **Build the simplest working flow:** Write the production code first, keeping logic local (Locality of Behavior), control flow flat (guard clauses at the top, max 2 levels of nesting), and signatures minimal. Run or exercise the code to confirm the core path works.
+1. **Build the simplest working flow:** Write the production code first, keeping related logic close together, control flow flat with early returns, and signatures minimal. Run or exercise the code to confirm the core path works.
 2. **Step back to the caller's perspective:** Before writing tests, stop looking at your internal lines of code and look only at the module's public entry point and the Blueprint contract. The biggest trap in `test-after` is writing tautological tests (circular tests that simply copy your implementation logic or encode whatever mistakes you just wrote as "expected behavior").
 3. **Write behavioral tests across the four dimensions:** Write tests strictly against the public API using business scenario names (Given / When / Then) covering the normal path, boundaries/edge cases, error paths, and core invariants. Keep test setup explicit and local to the test file, and only mock external I/O boundaries.
 4. **Prove the tests can actually fail:** Because you never saw these tests fail in a Red phase before the code existed, you must verify they are not tautological. Temporarily break or comment out the key condition or return path in your production code and run the tests to watch them fail for the right reason, then restore the production code and confirm the suite returns to green.

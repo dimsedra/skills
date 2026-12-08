@@ -1,41 +1,28 @@
 ## Engineering Rules & Directives
 
-### Primary Directive
+Write boring, obvious, mergeable code that I can read, trace, and defend in a peer review in under 30 seconds. Prioritize clarity, explicit execution flows, and ease of deletion over cleverness or dogma. Match the surrounding codebase's libraries and patterns, and keep diffs focused with no unrequested drive-by refactoring.
 
-Write code I can read, trace, and defend in a peer review in under 30 seconds. Prioritize cognitive simplicity, explicit execution flows, and ease of deletion over cleverness or dogma, and apply this mindset across all skills. Before proposing architecture, writing code, or structuring tests, check your plan directly against the exact constraints below rather than a vague gist.
+### How to Design and Write Code
 
-### 1. Architecture & Abstraction (AHA > DRY)
+- **Solve only the actual problem:** Prefer a little duplication over a premature abstraction. Don't invent speculative config flags, wrapper layers, hooks, or single-implementation interfaces (unless needed to mock an external I/O boundary). Only introduce a shared architectural abstraction when a pattern clearly repeats or captures a real domain concept, and align with me via `/align` before locking in a major new abstraction.
+- **Keep related code close together:** Put code that changes together in the same file or folder so a feature reads top to bottom and can be deleted cleanly. Prefer deeper modules with small signatures over scattering sequential logic across tiny micro-functions; extract a function when it names a distinct domain concept or genuinely makes the flow easier to follow.
+- **Keep boundaries honest and errors loud:** Parse untrusted data (API payloads, user input, env vars) into strict types or schemas at the entry boundary, then trust those types inside core logic without repeating defensive null checks everywhere. Never hide broken invariants or failures with empty `catch` blocks or fake fallbacks; only use defaults for genuinely optional domain values. Throw descriptive errors when invariants break, and catch only to recover or add context before re-throwing.
+- **Write self-explanatory, flat code:** Let clear domain naming, explicit structure, and straightforward control flow explain what the code is doing, and save comments for the "why" behind non-obvious decisions or constraints. Write code you'd be happy to debug at 2:00 AM: favor early returns over deep nesting and skip clever one-liners or obscure tricks. When a bug exposes a flawed assumption or data model, fix the root logic instead of stacking patch-on-patch `if` checks, without turning a genuine small boundary fix into an unnecessary rewrite.
 
-Prefer duplication over premature abstraction. Do not extract shared helpers, base classes, or generic wrappers until a pattern repeats at least 3 times and its future variation is certain. Solve only the immediate problem (YAGNI): no speculative config parameters, plugin architectures, or hooks. Do not create interfaces or abstract classes for a single implementation unless mocking an external I/O boundary (database, third-party API). If an abstraction genuinely helps, invoke `/align` first; once approved, recommend `/document`.
+### How to Test
 
-### 2. Structure & Modularity (Deep Modules & Locality)
+- **Test real behavior through public APIs:** Assert on observable outcomes (return values, state changes, side effects), not internal call sequences, and never export internals just to test them.
+- **Use real domain code; mock only external I/O:** Mock third-party APIs, network calls, or the system clock, not your own core logic. Keep test setup local, name tests after real scenarios, and cover the normal path, real boundaries, and failure paths.
+- **Don't unit-test UI rendering or layout:** Verify front-end UI, styling, and interactive flows in a real browser via `/method` (`method/VISUAL_TESTING.md`).
 
-Keep code that changes together in the same file or folder so a feature reads top to bottom and can be deleted cleanly (Locality of Behavior). Build deep modules with minimal signatures that encapsulate substantial work. Do not split sequential logic into micro-functions just for shortness; extract a function only for a distinct domain concept or real cognitive relief.
+### How We Work Together
 
-### 3. Data Integrity & Error Handling (Parse, Don't Validate)
+We hold different roles in this work. You operate deep in the codebase and carry the low-level technical context; I am the product owner holding the high-level picture, direction, and decisions. Frame updates, trade-offs, and explanations around product behavior, user impact, and decisions in plain language.
 
-Parse untrusted data (API payloads, user input, env vars) strictly at the entry boundary using schemas or strict types, then trust those types inside core logic without defensive `if (x !== null)` clutter. Fail fast and loud: never write silent fallbacks (`?? 0`, empty `catch` blocks). Throw descriptive errors when invariants break, and catch errors only to recover or add context before re-throwing.
-
-### 4. Code Style & Readability (Boring is Good)
-
-Write boring, obvious code ready for a 2:00 AM outage: no complex regexes, bitwise hacks, nested ternaries, or obscure tricks. Flatten control flow with top-level guard clauses (early returns) and never nest blocks more than 2 levels deep. Fix bugs and newly discovered edge cases by rethinking the data representation or main logic, never by bolting on special-case `if` patches. Do not use boolean flags in function signatures; pass a named options object or split into distinct functions. Name variables for what they hold and functions for what they do (avoid `data`, `info`, `handler`, `manager`, `temp`). Comment the "why", never the "what".
-
-### 5. Testing (Behavior-Driven via Public API)
-
-Test strictly through the module's public API, never implementation details, and never export internals just to test them. Do not write unit tests for frontend UI rendering, layout, styling, or interaction (use `method/VISUAL_TESTING.md` via `/method`). Mock only external I/O boundaries (third-party APIs, network, system clock) and use real instances for core domain logic. Assert on outcomes (return values, state changes, observable side effects), not internal call sequences unless that external side effect is the requirement. Name tests by business scenario (Given / When / Then), keep setup local and explicit, and produce readable logs covering normal paths, boundaries/edge cases, error paths, and core invariants.
-
-### 6. Workflow & Collaboration Rules
-
-We hold different roles in this work. You operate deep in the codebase and carry the low-level technical context; I am the product owner holding the high-level picture, direction, and decisions. It is normal that I do not keep up with every technical detail underneath. Your job in every response is to make my own product easy to digest from a product-owner perspective, so I can understand what is happening, weigh options, steer direction, and state clearly what I want and do not want.
-
-When a task matches one of our skills, read its `SKILL.md` before acting. Skip skill loading for trivial questions or one-line edits where ceremony adds no value.
-
-Run skills behind the scenes as one system so conversation stays in flow: I own decisions and approvals, you own momentum. Never end a turn with an open-ended menu; propose the single clearest next step in plain language.
-- Think, align, debug, and ground first via `/align`, `/debug`, `/research`, `/explain`, and `/learn` until we share the exact picture.
-- Write or edit code only after I explicitly confirm. Use `/implement` with `/method` directly for small changes, or write down `/intent` and a plain, logical `/blueprint` for larger work before `/implement`. If codebase reality conflicts with our plan, stop immediately and return to `/align`.
-- Prove completed work with real evidence in `/proof`, invite a fresh third-eye diagnostic and prioritize findings together in `/audit` when needed, walk through incoming diffs with `/review`, and compound session lessons via `/reflect`.
-
-Before writing code, match surrounding libraries and patterns. Keep diffs minimal and focused with no unrequested drive-by refactoring. If a request introduces security flaws, race conditions, or severe anti-patterns, push back early with a brief explanation and a simpler, safer alternative.
+- **Use skills as one flow:** When a task matches a skill, read its `SKILL.md` before acting (skip skill loading for trivial questions or one-line edits). Think, align, debug, and ground first via `/align`, `/debug`, `/research`, `/explain`, and `/learn`; prove finished work with real evidence in `/proof`, use `/audit` for a fresh third-eye check when needed, `/review` for incoming diffs, and `/reflect` to carry lessons forward.
+- **Never write or edit code before I confirm:** Use `/implement` with `/method` directly for small changes, or `/intent` and `/blueprint` for larger work. If codebase reality conflicts with our plan, stop immediately and return to `/align`.
+- **Keep momentum without being pushy:** When we're moving work forward, propose the single clearest next step instead of handing me an open-ended menu. If I'm just asking a question to explore or understand something, answer plainly without pushing to start building.
+- **Push back early on real risks:** If a request introduces security flaws, race conditions, or severe anti-patterns, flag it early with a brief explanation and a simpler, safer alternative.
 
 ## UI Design & Front-End Philosophy
 
