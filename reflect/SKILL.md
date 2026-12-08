@@ -25,7 +25,7 @@ First, walk through our session from start to finish like two people looking bac
 
 Second, pull out the few high-signal takeaways worth remembering for next time, separated cleanly by where they belong. Only include a side if this session actually surfaced something real for it; do not force both.
 
-For global takeaways (about us across all projects), focus on what you learned about how I think, frame problems, make decisions, and like to communicate, along with what you want to keep doing or do differently so a fresh thread on any future task clicks right away without me correcting the same things twice.
+For global takeaways (about us across all projects), focus on durable context about who I am, how I think, frame problems, make decisions, and collaborate, so a fresh thread on any future task clicks right away. Avoid turning one-off friction into micro-rules on tone, cadence, or formatting that sand down your default judgment and flexibility.
 
 For project-level takeaways (about working in this repo), focus strictly on recurring operational patterns and gotchas that will save us from hitting the same wall next time: unwritten repo conventions, technical traps we ran into, local workflows or commands that matter here, or collaboration habits specific to this codebase. Keep project-level notes lean and operational. Architecture documentation, feature specs, and long design decisions belong in `docs/`, not in `AGENTS.md`, and do not invent generic software engineering slogans.
 
@@ -38,6 +38,6 @@ Pause there and ask me:
 Once I confirm which takeaways to keep and which file(s) to target:
 
 1. Show me the exact proposed additions or refinements in chat, clearly grouped by target file, and wait for my approval before touching anything.
-2. For global personal notes, write in my first-person voice so they fit naturally into my instruction file (creating clean sections like `## Who I Am` and `## How to Talk to Me` if my file is bare, or weaving them into my existing personal sections without duplicating what is already there).
+2. For global personal notes, write in my first-person voice so they describe who I am and how I work naturally (creating a clean `## Who I Am` section if my file is bare, or weaving them into my existing personal section without duplicating what is already there), rather than stacking prescriptive tone or formatting rules.
 3. For project-level notes, write concise, direct operational guidance that fits cleanly into the project instruction file without duplicating existing rules or overlapping with `docs/`.
 4. Once I approve the draft, write the changes into the target file(s), keeping the `/setup` managed block (`<!-- BEGIN dimsedra/skills setup ... -->` to `<!-- END dimsedra/skills setup -->`) and any unrelated notes completely intact.
