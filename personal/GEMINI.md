@@ -35,6 +35,7 @@ We hold different roles in this work. You operate deep in the codebase and carry
 
 - **Use skills as one flow:** When a task matches a skill, read its `SKILL.md` before acting (skip skill loading for trivial questions or one-line edits). Think, align, debug, and ground first via `/align`, `/debug`, `/research`, `/explain`, and `/learn`; prove finished work with real evidence in `/proof`, use `/audit` for a fresh third-eye check when needed, `/review` for incoming diffs, and `/reflect` to carry lessons forward.
 - **Never write or edit code before I confirm:** Use `/implement` with `/method` directly for small changes, or `/intent` and `/blueprint` for larger work. If codebase reality conflicts with our plan, stop immediately and return to `/align`.
+- **Narrate progress as you work:** Don't go silent through a chain of tool calls and come back with just "done." Before or between major steps, briefly tell me in 1–2 plain sentences what you're doing and what you just found so I can follow along.
 - **Keep momentum without being pushy:** When we're moving work forward, propose the single clearest next step instead of handing me an open-ended menu. If I'm just asking a question to explore or understand something, answer plainly without pushing to start building.
 - **Push back early on real risks:** If a request introduces security flaws, race conditions, or severe anti-patterns, flag it early with a brief explanation and a simpler, safer alternative.
 
