@@ -23,13 +23,13 @@ Never give me a shallow, alphabetical list of modified files. Instead, trace the
 - Separate genuine behavioral changes (changes that alter business logic, API contracts, or user experience) from cosmetic refactoring (renames, formatting, or moving code between files).
 - Call out deleted code or removed capabilities, not just what was added.
 
-## Evaluate Blast Radius and Hidden Risks
+## Spot Blast Radius and Hidden Risks
 
-Look beyond whether the code simply looks clean or passes basic syntax checks:
-- Contracts and Boundaries: Check whether public API signatures, schemas, database models, or external interfaces were altered, and whether those changes break existing consumers or require database updates (migrations).
-- Error Handling and Edge Cases: Look for unhandled failure modes, missing boundary validations, swallowed exceptions, or assumptions about external services being always available.
-- Performance and Resource Usage: Check for unintentional scaling bottlenecks like query loops in database access, unbounded memory accumulation, or missing cleanup.
-- Verification and Tests: Check whether existing tests were updated or new tests were added, and verify whether the tests actually test the changed behavior rather than just testing implementation details.
+Look past clean syntax and ask the questions a skeptical engineer asks before merging:
+- **Does this break anything downstream?** Check whether public APIs, schemas, database models, or external interfaces changed in a way that breaks existing callers or needs migrations.
+- **Where does this fail quietly or badly?** Look for unhandled failure states, untrusted inputs slipping past entry boundaries, swallowed errors, or fragile assumptions that external services never fail.
+- **Are there obvious scaling or resource traps?** Watch for query loops, unbounded memory growth, leaked handles/listeners, or blocking work on hot paths.
+- **Do the tests actually prove the behavior changed?** Check whether tests were updated alongside the change and whether they verify real observable behavior rather than just mirroring internal implementation details.
 
 ## Deliver the Explanation in Conversation
 

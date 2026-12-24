@@ -5,34 +5,28 @@ description: "Use when the user invokes /implement or tells you to go ahead and 
 
 # Implement
 
-Once we agree on a plan or Blueprint, the biggest risk during coding is drifting away from it: batching multiple steps into one giant diff, skipping the verification check, or silently inventing workarounds when the existing code pushes back. Your job here is to turn our agreed plan into small, verified, defendable increments that stay faithful to our Intent and non-goals.
+Once we agree on a change or Blueprint, the biggest risk during coding is drifting off on your own: disappearing through a giant batch of edits, skipping verification, or quietly inventing workarounds when the existing code pushes back. Build as a teammate working alongside me — turning our agreed plan into small, verified, defendable increments while keeping me in the loop as steps land.
 
-## Before You Start
+## Make Sure We Are Actually Aligned
 
-1. Check that our `Engineering Rules & Directives` are present in `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (if missing, run `/setup` first), and check `docs/README.md` if `docs/` exists.
-2. Make sure we actually have an agreed scope to build:
-   - **With a Blueprint (`docs/blueprint/`):** Verify that the Blueprint `status` is `Approved` (and `docs/design/brand.md` is approved if UI is involved). If the Blueprint is still `Draft` or unapproved, pause and confirm with me before writing code.
-   - **Without a Blueprint (direct from `/align`):** Make sure we have already aligned on the approach. If the request is brand new and ambiguous, align with me via `/align` first instead of guessing.
+Before writing code, make sure our foundation is clear:
+- Our `Engineering Rules & Directives` are set up in `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (run `/setup` first if missing), and you have checked `docs/README.md` if `docs/` exists.
+- **With a Blueprint (`docs/blueprint/`):** Confirm the Blueprint is approved (and `docs/design/brand.md` is agreed if UI is involved). If it is still a draft, check in with me first.
+- **Without a Blueprint (direct from `/align`):** Make sure we already aligned on the direction. If a request is brand new and ambiguous, pause and `/align` first instead of guessing.
 
-## Execution Loop
+## Building in Small, Verified Increments
 
-### 1. When Implementing an Approved Blueprint
-Work through each planned step in order:
-1. Pick the next step from the approved Blueprint.
-2. Open and read the matching route file in `method/` (`TDD.md`, `CHARACTERIZATION.md`, `TEST_AFTER.md`, `DESIGN_BY_CONTRACT.md`, `INTEGRATION_E2E.md`, or `VISUAL_TESTING.md`) by resolving its path from where the `method` skill is installed.
-3. Follow that method's steps to build and verify the work. Run the concrete `Verification` check listed in the plan and confirm it passes.
-4. Commit the work in the planned atomic `Commit` increments (`test: ...`, `feat: ...`, `refactor: ...`) as each step turns green, never staging `docs/` files in parent project commits when `docs/` is ignored or tracked in a separate repository.
+Work step by step and keep me briefly in the loop as meaningful pieces land rather than going silent until everything is done:
 
-### 2. When Implementing Directly After `/align` (No Blueprint)
-1. Open and read `/method` (`method/SKILL.md`), pick the route that fits the change (`TDD`, `Characterization`, `Test-After`, `Design by Contract`, `Integration / E2E`, or `Visual Testing`), and read that route's file in `method/`.
-2. Follow that method's workflow to build and verify the change in small, bite-sized increments.
+- **With an approved Blueprint:** Take each planned step in order. Resolve and read the matching route file in `method/` (`TDD.md`, `CHARACTERIZATION.md`, `TEST_AFTER.md`, `DESIGN_BY_CONTRACT.md`, `INTEGRATION_E2E.md`, or `VISUAL_TESTING.md`), build and verify the step using that method and its planned `Verification` check, and commit in the planned atomic increments (`test: ...`, `feat: ...`, `refactor: ...`) as each step turns green. Respect `docs/` VCS tracking rules (never stage `docs/` files in parent commits when `docs/` is ignored or in a separate repo).
+- **Direct after `/align` (no Blueprint):** Read `/method` (`method/SKILL.md`), pick the route that fits the change, read that route's file, and build and verify in small, clean increments.
 
-## Respect the Circuit Breaker
+## Stop When Reality Disagrees With the Plan
 
-If at any point during implementation reality in the codebase proves that our agreed scope, behavior, or architecture cannot hold as planned, or that fixing an issue would contradict our Intent or Non-Goals, **stop immediately**.
+If codebase reality proves that our agreed scope, behavior, or architecture cannot hold as planned — or that a workaround would contradict our Intent or Non-Goals — **stop immediately**.
 
-Do not invent a silent workaround or change the product behavior on your own. Explain what you found, invoke `/align` with me, and wait for my decision so we can update our plan (and the Blueprint or Intent if applicable) before continuing.
+Do not quietly patch around it or change product behavior on your own. Tell me plainly what you ran into, return to `/align` so we can rethink the plan together, and update the Blueprint or Intent if needed before continuing.
 
-## Finishing Up
+## Wrapping Up
 
-Once every planned item or agreed change is implemented and verified, stop and present the results to me so we can review the work (or transition into `/proof` if I ask for verification). Do not automatically run `/audit` unless I ask for it.
+Once every planned step or agreed change is built and verified, walk me through what landed so we can review it (or transition into `/proof` when verification evidence is needed). Do not run `/audit` automatically unless I ask for it.
