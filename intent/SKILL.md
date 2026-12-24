@@ -29,7 +29,7 @@ Never invent intentions, scope, or product rules on my behalf.
 
 ## File Placement and Format
 
-Always tell me the target file path before creating or updating an Intent document. Save files at `docs/intent/YYYYMMDD_<slug>.md` in snake_case.
+Save Intent documents at `docs/intent/YYYYMMDD_<slug>.md` in snake_case.
 
 Keep the structure lightweight and natural:
 

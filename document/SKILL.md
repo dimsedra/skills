@@ -21,7 +21,7 @@ Check the existing `docs/` tree first. Follow any established layout the project
 
 ## How to Write and Maintain Docs
 
-Tell me the target path before creating or updating a doc. Anchor technical explanations to the real codebase using stable symbol names (`path/to/file.ext` -> `ClassName.method()`) rather than brittle line numbers.
+Anchor technical explanations to the real codebase using stable symbol names (`path/to/file.ext` -> `ClassName.method()`) rather than brittle line numbers.
 
 Keep the frontmatter light (add `related_code` when anchoring to specific source files) and structure the body around whatever headings make the topic clearest:
 

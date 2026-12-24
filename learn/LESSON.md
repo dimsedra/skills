@@ -11,7 +11,7 @@ Never write `<topic_slug>.md` as a generic textbook article or an idealized lect
 
 ## File Placement
 
-Tell me the target path before creating or updating the file. Save it at `docs/lesson/<topic_slug>/<topic_slug>.md` (in `snake_case`) alongside any runnable example script(s) we built in that folder, and catalog it in `docs/README.md`.
+Save the lesson at `docs/lesson/<topic_slug>/<topic_slug>.md` (in `snake_case`) alongside any runnable example script(s) we built in that folder, and catalog it in `docs/README.md`.
 
 ## Shape of `<topic_slug>.md`
 

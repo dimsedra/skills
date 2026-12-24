@@ -47,7 +47,7 @@ A Blueprint is written before code, so implementation will sometimes show that p
 
 ## File Placement and Format
 
-Tell me the target path before creating or updating a Blueprint. Save it at `docs/blueprint/YYYYMMDD_<module_slug>.md` in snake_case, where the date is the day it was created. When revising later, keep the filename and update `last_updated`.
+Save Blueprints at `docs/blueprint/YYYYMMDD_<module_slug>.md` in snake_case, where the date is the day it was created. When revising later, keep the filename and update `last_updated`.
 
 Keep the document concise and readable. The implementation plan and non-goals are required; other sections are optional and only included when they make the logic clearer.
 

@@ -17,7 +17,7 @@ Ground the record in our real constraints (latency, operational overhead, team f
 
 ## File Placement, Lifecycle, and Format
 
-Save ADRs under `docs/decisions/adr_NNN_<decision_slug>.md` using `snake_case` and a 3-digit sequential number (starting at `001` after checking existing files in `docs/decisions/`). Tell me the target path before creating or updating the file, catalog it in `docs/README.md`, and share a brief summary in chat.
+Save ADRs under `docs/decisions/adr_NNN_<decision_slug>.md` using `snake_case` and a 3-digit sequential number (starting at `001` after checking existing files in `docs/decisions/`). Catalog it in `docs/README.md` and share a brief summary in chat.
 
 Treat accepted ADRs as history. If we later replace an old decision, don't delete or rewrite the old ADR — write a new one pointing to it with `supersedes`, and mark the old one `Superseded` with `superseded_by`.
 

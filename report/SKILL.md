@@ -23,6 +23,6 @@ You are not locked into a rigid template. Use `REPORT-TEMPLATE.html`, `styles.cs
 
 ## File Placement, Indexing, and Serving
 
-Tell me the target folder path before creating or updating a report. Save each report in its own kebab-case folder under `docs/report/<topic-slug>/` (no date prefix on the folder; keep the date inside the HTML metadata), respecting our `docs/` VCS rules in `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`. Each report folder is self-contained with its own `index.html`, `styles.css`, and `script.js`, initialized from `REPORT-TEMPLATE.html`, `styles.css`, and `script.js` in this skill folder so each report can evolve its styling and interactivity independently.
+Save each report in its own kebab-case folder under `docs/report/<topic-slug>/` (no date prefix on the folder; keep the date inside the HTML metadata), respecting our `docs/` VCS rules in `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`. Each report folder is self-contained with its own `index.html`, `styles.css`, and `script.js`, initialized from `REPORT-TEMPLATE.html`, `styles.css`, and `script.js` in this skill folder so each report can evolve its styling and interactivity independently.
 
 Catalog new or updated reports in `docs/README.md` so they stay discoverable alongside our other docs. When serving locally, spin up a lightweight background HTTP server (such as `python3 -m http.server 8000 --directory docs/report`) and share the clickable link (`http://localhost:8000/<topic-slug>/`) in chat along with a short summary of what matters most in the report.

@@ -41,4 +41,4 @@ date: YYYY-MM-DD
 
 ## File Placement and Indexing
 
-Save RFCs at `docs/rfc/rfc_NNN_<proposal_slug>.md` in `snake_case` using a 3-digit sequential number (starting at `001` after checking existing files in `docs/rfc/`). Tell me the target path before creating or updating the file, update `status` naturally as it moves (`Draft`, `In-Review`, `Accepted`, `Rejected`, or `Superseded`), catalog it in `docs/README.md`, and share a brief summary in chat covering the core intent, key open questions for reviewers, and next step.
+Save RFCs at `docs/rfc/rfc_NNN_<proposal_slug>.md` in `snake_case` using a 3-digit sequential number (starting at `001` after checking existing files in `docs/rfc/`). Update `status` naturally as it moves (`Draft`, `In-Review`, `Accepted`, `Rejected`, or `Superseded`), catalog it in `docs/README.md`, and share a brief summary in chat covering the core intent, key open questions for reviewers, and next step.
