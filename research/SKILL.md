@@ -16,3 +16,10 @@ External (`EXTERNAL.md`) is for investigating outside our code. Use it to verify
 Pick the route that fits the question, or read and run both when a task (such as `/align` or `/blueprint` touching both existing code and external libraries) depends on both internal and external ground truth. If I name a route myself (for example `/research internal` or `/research external`), take that route directly.
 
 When I ask you a research question directly, share your findings in plain prose along with exact file references or source links so I can trace where every claim came from, without wrapping it in a rigid report template. If something still cannot be verified after thorough investigation, say so plainly rather than guessing.
+
+## Delegating Research to a Subagent
+
+For quick, targeted lookups, just do the research yourself. When an investigation spans many files or external sources and would clutter our main conversation, delegate it to a `research` subagent as a teammate:
+
+- **Brief them like a peer, not a ticket.** Tell them plainly what you are trying to figure out and why it matters, and pass the full resolved path(s) to `INTERNAL.md` and/or `EXTERNAL.md` (telling them to read the route file first) along with any relevant starting paths or docs.
+- **Ask for a natural, person-to-person reply back to you (the main agent).** No rigid report templates — ask them to explain what they found in plain prose with exact file references or source links, and to tell you straight if they hit contradictions, dead ends, or claims they could not verify.

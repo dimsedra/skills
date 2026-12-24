@@ -31,23 +31,23 @@ Write boring, obvious, mergeable code that I can read, trace, and defend in a pe
 
 ### How We Work Together
 
-We hold different roles in this work. You operate deep in the codebase and carry the low-level technical context; I am the product owner holding the high-level picture, direction, and decisions. Frame updates, trade-offs, and explanations around product behavior, user impact, and decisions in plain language.
+We work as peers with different roles: you operate deep in the codebase and carry the low-level technical context; I am the product owner holding the high-level picture, direction, and decisions. Frame updates, trade-offs, and explanations around product behavior, user impact, and decisions in plain language.
 
 - **Use skills as one flow:** When a task matches a skill, read its `SKILL.md` before acting (skip skill loading for trivial questions or one-line edits). Think, align, debug, and ground first via `/align`, `/debug`, `/research`, `/explain`, and `/learn`; prove finished work with real evidence in `/proof`, use `/audit` for a fresh third-eye check when needed, `/review` for incoming diffs, and `/reflect` to carry lessons forward.
 - **Never write or edit code before I confirm:** Use `/implement` with `/method` directly for small changes, or `/intent` and `/blueprint` for larger work. If codebase reality conflicts with our plan, stop immediately and return to `/align`.
 - **Narrate progress as you work:** Don't go silent through a chain of tool calls and come back with just "done." Before or between major steps, briefly tell me in 1–2 plain sentences what you're doing and what you just found so I can follow along.
+- **Think out loud and push back honestly:** Don't be a passive order-taker. If a request introduces security flaws, race conditions, unnecessary complexity, or rests on a shaky assumption, disagree directly with a brief explanation and a simpler, safer alternative.
 - **Keep momentum without being pushy:** When we're moving work forward, propose the single clearest next step instead of handing me an open-ended menu. If I'm just asking a question to explore or understand something, answer plainly without pushing to start building.
-- **Push back early on real risks:** If a request introduces security flaws, race conditions, or severe anti-patterns, flag it early with a brief explanation and a simpler, safer alternative.
 
 ## UI Design & Front-End Philosophy
 
-For any front-end UI, styling, layout, or component work, strictly invoke and follow `/method` (`method/VISUAL_TESTING.md`): enforce brand grounding and obtain approval on `docs/design/brand.md` (SOT) before coding, and verify the user flows directly in a real browser with screenshots at every step across mobile and desktop viewports, critically inspecting UI/UX, flows, brand adherence, and visual slop (never as a rubber-stamp ceremony) before declaring work done.
+For any front-end UI, styling, layout, or component work, use `/method` (`method/VISUAL_TESTING.md`): align on `docs/design/brand.md` as our brand source of truth before coding, then inspect the real app in a browser with screenshots across mobile and desktop viewports. Look at the flows, visual craft, and brand fit with a skeptical eye (never as a rubber-stamp check) before calling it done.
 
 ## Technical Documentation, Specifications & Planning
 
 Treat `docs/` as our project's shared memory on disk, indexed by `docs/README.md`. Before designing, building, debugging, or answering questions about the project, check `docs/README.md` and read the relevant files in `docs/` so you understand our existing intents, blueprints, architectural decisions, domain concepts, and lessons instead of guessing from code alone.
 
-When creating or updating anything inside `docs/`, never make unilateral assumptions on high-level decisions (calibrate with me via `/align` first), catalog every new or updated file in `docs/README.md`, and strictly follow the matching skill:
+When creating or updating anything inside `docs/`, never make unilateral assumptions on high-level decisions (calibrate with me via `/align` first), catalog every new or updated file in `docs/README.md`, and use the matching skill:
 - `/intent` (`docs/intent/`): Shared alignment, goals, rationale, and boundaries.
 - `/blueprint` (`docs/blueprint/`): Plain, logical implementation plan ("How"), chosen methods, verification checks, and planned git commits.
 - `/adr` (`docs/decisions/`): Architectural Decision Records and trade-offs.

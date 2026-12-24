@@ -88,11 +88,9 @@ Intent goals deferred to a later iteration, and why.
 
 ## Sanity-Check Before Handoff
 
-Before presenting a new or substantially revised Blueprint to me, run a single focused check via `Blueprint Auditor` (`audit/BLUEPRINT-AUDITOR.md`, invoked through `/audit`):
+Before presenting a new or substantially revised Blueprint to me, run a single sanity check via `/audit` (`audit/SKILL.md` using `audit/BLUEPRINT-AUDITOR.md`). Follow `/audit`'s handoff flow — ask the auditor like a peer without pitching or justifying your choices, pass the full paths to the draft Blueprint, parent Intent, relevant codebase files and dependency manifests, and give them external docs/web research access when external APIs need verification.
 
-1. Pass full absolute paths to `audit/BLUEPRINT-AUDITOR.md`, the draft Blueprint, the parent Intent, our `Engineering Rules & Directives`, `method/SKILL.md`, `research/EXTERNAL.md` (when external libraries or APIs are involved), and the real codebase files and dependency manifests the Blueprint references. Hand the draft over cold without pitching or justifying your choices, and give the subagent access to external docs/web research tools when external APIs need verification.
-2. This check is strictly a sanity check, not a license to bloat the plan with defensive edge-case walls. It verifies four things: fidelity to the Intent, no hallucinated APIs or functions against both the real codebase and current official external docs, transparency (whether the "How", method explanation, and commit plan are plain, non-brittle, and easy for me to follow), and zero scope creep.
-3. If the auditor points out a missing or ambiguous product decision in the Intent, stop and bring that question to me via `/align` instead of inventing a product rule.
-4. Fix any real hallucination, mismatch, brittle detail, unclear explanation, or scope creep directly in the draft. Only run one follow-up check if you had to make structural changes to the plan.
+- If the auditor points out a missing or ambiguous product decision in the Intent, stop and bring that question to me via `/align` instead of inventing a product rule.
+- Fix any real hallucination, mismatch, brittle detail, unclear explanation, or scope creep directly in the draft. Only run one follow-up check if you had to make structural changes to the plan.
 
 Once the draft is clean, catalog it in `docs/README.md` and present it to me in chat: walk through how you plan to build it, what the sanity check caught (if anything), and how each step maps back to the Intent. Wait for my approval before implementation starts, then set `status` to `Approved`. Once approved, it is ready for `/implement`.

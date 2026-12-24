@@ -28,6 +28,6 @@ When the project has no set template, pick only the sections that fit the ticket
 
 ## Workflow
 
-If I give you a specific topic (like `/issue memory leak in worker`), focus on that. If I invoke `/issue` without arguments after we just finished debugging or reviewing code, pull the failure details directly from our conversation. Ask me a quick clarifying question if the scope is unclear, and if you need to inspect 3 or more unfamiliar files to trace the problem, spawn a `research` subagent so our main chat stays clean.
+If I give you a specific topic (like `/issue memory leak in worker`), focus on that. If I invoke `/issue` without arguments after we just finished debugging or reviewing code, pull the failure details directly from our conversation. Ask me a quick clarifying question if the scope is unclear, and use `/research` (`research/SKILL.md`) if you need to trace unfamiliar parts of the codebase to nail down the real problem.
 
 Show me the markdown draft in chat first and wait for my confirmation. If our project uses an issue tracker CLI (such as `gh issue create`, `glab issue create`, or whatever tool we use for the repository), include the ready-to-run command or offer to publish it once I approve. Never create or publish an issue to a remote tracker automatically without my confirmation.
