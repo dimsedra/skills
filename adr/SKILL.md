@@ -5,51 +5,42 @@ description: Use when recording, evaluating, or superseding an Architectural Dec
 
 # ADR (Architecture Decision Record)
 
-When I ask you to record or supersede an architectural decision, the goal is to capture the context, reasoning, evaluated alternatives, and consequences behind a technical choice in a short, focused record that I can easily reference and defend later.
+When I ask you to record or supersede an architectural decision, capture the context, reasoning, evaluated alternatives, and trade-offs behind a technical choice in a short, sharp record that I can read and defend months later.
 
 ## How to Approach an ADR
 
-Keep each ADR focused on a single architectural decision, like choosing PostgreSQL for the order service rather than covering an entire storage roadmap. If what we are discussing involves multiple separate decisions, split them into individual ADRs.
+Keep each ADR focused on one architectural decision (like choosing PostgreSQL for the order service, not an entire storage roadmap). If we are making multiple separate decisions, split them into separate ADRs.
 
-Before writing anything, make sure the decision is actually settled between us. Never lock in frameworks, databases, queues, or protocols on your own. If there are still open trade-offs or multiple viable approaches we have not agreed on yet, pause and invoke `/align` first so we can weigh 2 or 3 concrete options and reach a clear decision together.
+Make sure the decision is actually settled between us before writing. Never lock in frameworks, databases, queues, or protocols on your own — if there are still open trade-offs or viable options we haven't weighed together, pause and `/align` first.
 
-When you write the ADR, ground it in the real constraints of our project, whether those are technical drivers like latency, throughput, and consistency, team factors like operational overhead and familiarity, or business and compliance boundaries. State the final choice in a clear, active voice ("We will use X...") rather than a tentative suggestion. Be thorough about the alternatives we considered and specifically why we rejected them so we do not end up relitigating the same debate months later. Also be honest about the trade-offs: every architectural choice has downsides and operational costs, and I want those documented right alongside the benefits.
+Ground the record in our real constraints (latency, operational overhead, team familiarity, business boundaries). State the choice clearly in active voice ("We will use X..."), explain honestly why we rejected the other real alternatives so we don't relitigate the same debate later, and be upfront about the downsides and operational costs alongside the benefits.
 
 ## File Placement, Lifecycle, and Format
 
-Always tell me the target file path before you create or update an ADR. Save ADR files under `docs/decisions/adr_NNN_<decision_slug>.md` using snake_case and a 3-digit sequential number (starting at `001` after checking existing files in `docs/decisions/`). Once you create or update the file, add or update its entry in `docs/README.md` so the documentation index stays accurate, and give me a short summary in chat.
+Save ADRs under `docs/decisions/adr_NNN_<decision_slug>.md` using `snake_case` and a 3-digit sequential number (starting at `001` after checking existing files in `docs/decisions/`). Tell me the target path before creating or updating the file, catalog it in `docs/README.md`, and share a brief summary in chat.
 
-Treat accepted ADRs as immutable history. If we later change our minds and replace an old decision, do not delete or rewrite the old ADR. Instead, create a new ADR that links to the old one in `supersedes`, and update the old ADR's `status` and `superseded_by` fields to point to the new record.
+Treat accepted ADRs as history. If we later replace an old decision, don't delete or rewrite the old ADR — write a new one pointing to it with `supersedes`, and mark the old one `Superseded` with `superseded_by`.
 
-Use this frontmatter and section structure so our records stay consistent and easy to read:
+Keep the metadata lean and only add optional fields (`supersedes`, `superseded_by`, `parent_intent`) when they actually apply:
 
 ```markdown
 ---
-title: "ADR-NNN: [Short Title Describing the Decision]"
-type: adr
+title: "ADR-NNN: [Short Title]"
 status: Proposed
 date: YYYY-MM-DD
-deciders: [Names or Roles]
-tags: [architecture, storage, messaging]
-parent_intent: null
-supersedes: null
-superseded_by: null
 ---
 
-# ADR-NNN: [Short Title Describing the Decision]
+# ADR-NNN: [Short Title]
 
 ## Context
-Explain the problem, project constraints, and technical or operational forces that triggered this decision. Write this in clear paragraphs rather than a fragmented checklist.
+The problem, constraints, and forces that triggered this decision, written in clear prose.
 
 ## Decision
-State the decision clearly in active voice, including where it applies and its architectural boundaries.
+What we chose, in active voice, including where it applies and its boundaries.
 
 ## Alternatives Considered
-Walk through the other realistic options we evaluated. For each alternative, explain its strengths, its drawbacks in our context, and the specific reason we decided against it.
+The other realistic options we weighed, what was good about them, and why we passed on them here.
 
 ## Consequences
-Explain what becomes easier or better with this choice, what becomes harder or adds operational overhead, and any risks we need to watch out for along with how we plan to handle them.
-
-## Verification & Related Context
-Briefly note how we will keep the codebase aligned with this decision (such as linter rules, tests, or review checks) and link to any superseded ADRs or related Intent/Blueprint docs if relevant.
+What gets easier, what gets harder or adds operational cost, and any risks we're accepting (plus how we'll keep the codebase aligned, if relevant).
 ```
