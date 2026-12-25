@@ -32,11 +32,10 @@ A subagent starts blind to our session history and does not know where your skil
 2. If the auditor points out a missing or ambiguous product decision in the Intent, stop and bring that question to me via `/align` instead of guessing.
 3. If the auditor catches concrete hallucinations, Intent mismatches, unclear explanations, or scope creep, fix those in the draft. Only run one follow-up check if you had to make structural changes, then present the Blueprint to me (and mention honestly what the auditor caught).
 
-## Running a Code Diff Audit (Interactive Iteration)
+## Running a Code Diff Audit
 
 First, confirm which branch, commit range, or diff I want audited if it is not already obvious.
 
 1. Spawn one isolated `Code Auditor` (`CODE-AUDITOR.md`) against the diff. If I explicitly ask to focus on one narrow angle (such as security or simplicity), include that focus in the prompt.
-2. Do not silently start fixing issues on your own, do not loop back and forth with the auditor behind the scenes, and never blindly accept or parrot what the auditor says. Evaluate every point against our `Engineering Rules & Directives`, my preferences, and our session context, then bring the auditor's feedback back to me in plain, everyday language without sanitizing real pushback or getting defensive — with your own clear stance on what they called out, where you agree or disagree (and why), and what you recommend tackling first.
-3. Discuss and decide together: we choose which items to fix now, which ones to simplify or cut, which ones to reject, which ones to defer as an issue (`/issue`), and which ones to intentionally leave as-is.
-4. Only after we agree on what to act on, apply those chosen changes cleanly via `/implement` and verify them via `/proof`.
+2. **Standalone `/audit` (interactive):** Do not silently start fixing issues on your own, do not loop back and forth with the auditor behind the scenes, and never blindly accept or parrot what the auditor says. Evaluate every point against our `Engineering Rules & Directives`, my preferences, and our session context, then bring the auditor's feedback back to me in plain, everyday language without sanitizing real pushback or getting defensive — with your own clear stance on what they called out, where you agree or disagree (and why), and what you recommend tackling first. Once we decide together what to act on, apply those chosen changes via `/implement` and verify via `/proof`.
+3. **Inside `/ship` (peer-to-peer):** Evaluate every point honestly — fix concrete bugs, real bloat/overengineering, or clear drift from what we agreed, re-verify, and commit atomically (checking back in with the auditor at most once if you made substantial fixes). Stop and bring it to me via `/align` if the auditor surfaces a product trade-off, missing decision, or a genuine disagreement you cannot settle cleanly, then recap what the auditor caught when landing at `/proof`.

@@ -42,9 +42,10 @@ Once the picture is clear, execution stays transparent and human-in-the-loop. Sm
 - [`intent`](./intent/SKILL.md): Captures what you want, why, and what to avoid in `docs/intent/` when a feature is too large for chat alone.
 - [`blueprint`](./blueprint/SKILL.md): Explains "How" the agent will implement your Intent in plain, logical terms, along with chosen methods, verification checks, and trackable git commits, sanity-checked for Intent fidelity, hallucinations, and scope creep.
 - [`implement`](./implement/SKILL.md): Steps through the approved Blueprint or aligned change via `/method`, committing atomically and stopping to `/align` if codebase reality conflicts with the plan.
+- [`ship`](./ship/SKILL.md): Explicit end-to-end shipping flow — aligns flexibly upfront by task size, builds via `/implement` and `/method`, runs a peer-to-peer `/audit` check with an isolated subagent, and lands at `/proof`.
 - [`method`](./method/SKILL.md): Picks the right engineering discipline for the job (`TDD`, `characterization`, `test-after`, `design by contract`, `integration/e2e`, or browser `visual testing`) and builds in small increments.
 - [`proof`](./proof/SKILL.md): Verifies completed work in chat using real terminal output and test runs, owning up plainly to anything missed or untested.
-- [`audit`](./audit/SKILL.md): Brings a fresh third-eye subagent check on demand (catching drift, real bugs, and overengineering/bloat) so you and the agent can discuss, prioritize, and iterate together rather than running an autonomous fix loop.
+- [`audit`](./audit/SKILL.md): Brings a fresh third-eye subagent check (catching drift, real bugs, and overengineering/bloat) — interactively with you when invoked standalone, or as a peer-to-peer check inside `/blueprint` and `/ship`.
 - [`review`](./review/SKILL.md): Applies the same evidence-first walkthrough to incoming pull requests and branch diffs.
 - [`pr`](./pr/SKILL.md): Turns branch diffs and commits into a reviewer-ready pull request description that follows the repository's PR templates and conventions.
 

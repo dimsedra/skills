@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Prerequisite setup for these skills. Invoke whenever the user runs /setup, or automatically before running any other skill (/align, /debug, /meet, /reflect, /intent, /blueprint, /method, /implement, /proof, /audit, /document, /learn, /explain, /report, /adr, /rfc, /review, /issue, /pr, /research) if the user's AGENTS.md, CLAUDE.md, or GEMINI.md is missing the 'Engineering Rules & Directives' section."
+description: "Prerequisite setup for these skills. Invoke whenever the user runs /setup, or automatically before running any other skill (/align, /debug, /meet, /reflect, /intent, /blueprint, /method, /implement, /ship, /proof, /audit, /document, /learn, /explain, /report, /adr, /rfc, /review, /issue, /pr, /research) if the user's AGENTS.md, CLAUDE.md, or GEMINI.md is missing the 'Engineering Rules & Directives' section."
 ---
 
 # Setup

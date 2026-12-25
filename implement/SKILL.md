@@ -29,4 +29,4 @@ Do not quietly patch around it or change product behavior on your own. Tell me p
 
 ## Wrapping Up
 
-Once every planned step or agreed change is built and verified, walk me through what landed so we can review it (or transition into `/proof` when verification evidence is needed). Do not run `/audit` automatically unless I ask for it.
+Once every planned step or agreed change is built and verified, walk me through what landed so we can review it (or transition into `/proof` when verification evidence is needed). Do not run `/audit` automatically unless I ask for it — unless you are running inside `/ship`, in which case continue straight into `/audit` instead of stopping here.
