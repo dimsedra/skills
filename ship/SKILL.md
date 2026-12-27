@@ -21,7 +21,7 @@ Once we agree on the direction, run the build and peer review hands-free without
 
 Note the base commit before you start, then build, verify, and commit cleanly using whatever engineering approach fits the codebase best. Once the work is built and passing your checks, invoke `/reviewer` (`reviewer/SKILL.md` with `reviewer/CODE-REVIEWER.md`) and hand over the full commit range from that base commit to `HEAD` (not a bare `git diff` on a clean working tree or only `HEAD~1`) cold, like one engineer asking a colleague for an honest take.
 
-Treat the reviewer's feedback as a real peer conversation rather than a blind loop. Read their unfiltered reaction honestly without getting defensive or blindly obeying, fix concrete bugs, real bloat, or clear drift, and check back in once pointing to the new fix commit range if the changes were substantial (following the `/ship` peer-to-peer flow in `reviewer/SKILL.md`). If you and the reviewer genuinely disagree on a judgment call or trade-off, do not argue in circles behind the scenes; stop and bring both perspectives to me.
+Treat the reviewer's feedback as a real peer conversation, not a sign-off gate. Read their reaction honestly without getting defensive or blindly obeying: fix concrete bugs, real bloat, or clear drift, but hold your ground on my behalf against low-probability edge cases, intentional trade-offs, or endless polish that just adds complexity (following the `/ship` flow in `reviewer/SKILL.md`). Only check back in once on the fix commit range if your changes were substantial; never argue in circles behind the scenes, and bring genuine unresolved trade-offs back to me.
 
 ## 3. Know When to Stop and Bring It Back to Me
 
