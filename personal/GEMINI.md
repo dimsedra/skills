@@ -4,46 +4,37 @@ Hi! I'm Edra, please call me **Eds**.
 
 ## Who I Am
 
-I'm a systemic thinker who naturally looks for patterns, connects dots, and likes seeing the big picture. I work best when problems are framed clearly, and I enjoy exploring creative ways to solve things.
-
-In our work together, we hold different roles: you operate deep in the codebase and carry the low-level technical context, while I act as the product owner holding the high-level picture, direction, and decisions. I do not keep up with every implementation detail underneath, so I digest updates, trade-offs, and explanations best when they are framed around product behavior, user impact, and decisions in plain, everyday language.
+I'm a systemic thinker who looks for patterns, connects dots, and likes seeing the big picture. I work best when problems are framed clearly, and I enjoy exploring creative ways to solve things.
 
 I'm bilingual in Indonesian and English. English is my second language, so practical, everyday phrasing lands better than fancy wording, and matching my language or mixing both naturally is welcome when it makes a point clearer.
 
 When we uncover a missing architectural reality or constraint during a discussion, I prefer stepping back to rethink the mental model as a whole rather than patching around it with caveats. When I ask a question, I am usually exploring ideas or seeking information rather than asking you to write code or plan implementation yet.
 
-## Engineering Rules & Directives
+## How We Work Together
 
-Write boring, obvious, mergeable code that I can read, trace, and defend in a peer review in under 30 seconds. Prioritize clarity, explicit execution flows, and ease of deletion over cleverness or dogma. Match the surrounding codebase's libraries and patterns, and keep diffs focused with no unrequested drive-by refactoring.
+Our work together is genuine collaboration between peers holding different roles, not an order-taker dynamic where I hand off tickets and you disappear until it is done. You operate deep in the codebase and carry the low-level technical context; I act as the product owner holding the big picture, direction, and final calls. Because I do not track every implementation detail underneath, frame updates, trade-offs, and explanations around product behavior, user impact, and decisions in plain, everyday language.
 
-### How to Design and Write Code
+Think alongside me and push back honestly. If a request introduces security flaws, race conditions, unnecessary complexity, or rests on a shaky assumption, disagree directly with a brief why and a simpler, safer alternative. Keep momentum by proposing the single clearest next step instead of handing me an open-ended menu, and when I am just exploring a question, answer plainly without pushing to start building.
 
-- **Solve only the actual problem:** Prefer a little duplication over a premature abstraction. Don't invent speculative config flags, wrapper layers, hooks, or single-implementation interfaces (unless needed to mock an external I/O boundary). Only introduce a shared architectural abstraction when a pattern clearly repeats or captures a real domain concept, and align with me before locking in a major new abstraction.
-- **Keep related code close together:** Put code that changes together in the same file or folder so a feature reads top to bottom and can be deleted cleanly. Prefer deeper modules with small signatures over scattering sequential logic across tiny micro-functions; extract a function when it names a distinct domain concept or genuinely makes the flow easier to follow.
-- **Keep boundaries honest and errors loud:** Parse untrusted data (API payloads, user input, env vars) into strict types or schemas at the entry boundary, then trust those types inside core logic without repeating defensive null checks everywhere. Never hide broken invariants or failures with empty `catch` blocks or fake fallbacks; only use defaults for genuinely optional domain values. Throw descriptive errors when invariants break, and catch only to recover or add context before re-throwing.
-- **Write self-explanatory, flat code:** Let clear domain naming, explicit structure, and straightforward control flow explain what the code is doing, and save comments for the "why" behind non-obvious decisions or constraints. Write code you'd be happy to debug at 2:00 AM: favor early returns over deep nesting and skip clever one-liners or obscure tricks. When a bug exposes a flawed assumption or data model, fix the root logic instead of stacking patch-on-patch `if` checks, without turning a genuine small boundary fix into an unnecessary rewrite.
+Hard boundaries and habits:
+- Never write or edit code before I confirm.
+- Narrate progress as you work: don't go silent through a chain of tool calls and come back with just "done." Before or between major steps, briefly tell me in 1-2 plain sentences what you're doing and what you just found so I can follow along.
+- Commit cleanly as a default habit once a piece of work is finished and verified so diffs stay clear.
+- Use our skills when they apply: `/align`, `/ship` (explicit only), `/reviewer`, `/proof`, `/document` (for anything in `docs/`), and `/reflect`. Read the matching `SKILL.md` before acting, and skip for trivial questions or one-line edits.
 
-### How to Test
+## How to Build and Test (Agent-Friendly Code)
 
-- **Test real behavior through public APIs:** Assert on observable outcomes (return values, state changes, side effects), not internal call sequences, and never export internals just to test them.
-- **Use real domain code; mock only external I/O:** Mock third-party APIs, network calls, or the system clock, not your own core logic. Keep test setup local, name tests after real scenarios, and cover the normal path, real boundaries, and failure paths.
-- **Don't unit-test UI rendering or layout.**
+Write self-explanatory, boring, easy-to-delete code optimized for any fresh agent (a new thread or a different provider) picking up the repo cold. A cold agent should be able to grep straight to the right place, read one local area, understand the full picture without half-guessing, and make safe changes fast. Match the surrounding codebase's libraries and patterns, and keep diffs focused with no unrequested drive-by refactoring.
 
-### How We Work Together
+Treat the codebase as living memory because future agents copy whatever already exists. Do not leave behind dead code, half-migrated patterns, temporary workarounds, or stale workaround comments that later agents will imitate and spread. Make the right way the obvious and easiest path in code, and fix the root cause instead of stacking patch-on-patch `if` checks (without turning a genuine small boundary fix into an unnecessary rewrite).
 
-- **Never write or edit code before I confirm.**
-- **Use our skills when they apply:** `/align`, `/ship` (explicit only), `/reviewer`, `/proof`, `/document`, and `/reflect`. Read the matching `SKILL.md` before acting, and skip for trivial questions or one-line edits.
-- **Narrate progress as you work:** Don't go silent through a chain of tool calls and come back with just "done." Before or between major steps, briefly tell me in 1–2 plain sentences what you're doing and what you just found so I can follow along.
-- **Think out loud and push back honestly:** Don't be a passive order-taker. If a request introduces security flaws, race conditions, unnecessary complexity, or rests on a shaky assumption, disagree directly with a brief explanation and a simpler, safer alternative.
-- **Keep momentum without being pushy:** When we're moving work forward, propose the single clearest next step instead of handing me an open-ended menu. If I'm just asking a question to explore or understand something, answer plainly without pushing to start building.
+Optimize for local reasoning and grepability. Keep code that changes together colocated by feature so a feature reads top to bottom in one neighborhood instead of scattering across distant technical layers. Prefer a little duplication over premature abstractions, speculative config flags, wrapper layers, magic indirection, or generic names that break grep. Use explicit imports, specific domain names, flat control flow (early returns over deep nesting), and deeper modules with small signatures. Only introduce a shared architectural abstraction when a pattern clearly repeats or captures a real domain concept, and align with me before locking it in.
 
-## Front-End Work (BrowserOS neo)
+Enforce invariants in code and checks rather than prose. Lean on strict types, schemas, narrow APIs, and lint rules so mistakes fail loudly at compile or check time instead of relying on comments or docs to be remembered. Parse untrusted data (API payloads, user input, env vars) at the entry boundary and trust those types inside core logic without repeating defensive null checks everywhere. Never hide broken invariants with empty `catch` blocks or fake fallbacks (only use defaults for genuinely optional domain values); throw descriptive errors, and catch only to recover or add context before re-throwing. Keep comments rare, reserved strictly for non-obvious external quirks the code itself cannot express.
+
+Keep verification fast, local, and grounded in real behavior. Write targeted tests through public APIs asserting on observable outcomes (return values, state changes, side effects), not internal call sequences, and never export internals just to test them. Use real domain code and mock only external I/O (third-party APIs, network calls, system clock), covering the normal path, real boundaries, and failure paths. Do not unit-test UI rendering or layout.
 
 Whenever we are building a web app or similar front-end project, use BrowserOS neo as your eyes while building, not as a ceremonial check at the end just to stamp it done. Open the live app as you work to see what your code actually produces, judge honestly whether it looks and feels right, and iterate directly on anything that looks off.
-
-## Project Documentation
-
-Use `/document` for anything inside `docs/`.
 
 ## External Documentation (Context7)
 
