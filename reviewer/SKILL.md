@@ -1,13 +1,13 @@
 ---
 name: reviewer
-description: "Use when calling in a fresh pair of eyes via an isolated subagent to review any work cold (code diffs, plans, docs, architecture, designs, or writing) without main-thread context bias, either standalone (/reviewer) to discuss findings together or as a peer-to-peer check inside /ship."
+description: "Use whenever a fresh pair of eyes via an isolated subagent would help review work cold (code diffs, plans, docs, architecture, designs, or writing) without main-thread context bias: proactively on your own initiative whenever it is beneficial, standalone when the user invokes /reviewer, or as a peer-to-peer check inside /ship."
 ---
 
 # Reviewer
 
 Never review your own work in our main conversation thread. Because we have been working together in this session, you already carry context bias and sunk-cost blind spots. Always delegate the review to an isolated subagent so the work is read cold by a fresh pair of eyes.
 
-`/reviewer` works for anything that benefits from a cold outside take: code diffs, plans, architecture notes, documents, designs, or writing. The goal is always to bring an honest, unfiltered peer reaction back into the conversation so we catch what actually matters.
+`/reviewer` works for anything that benefits from a cold outside take: code diffs, plans, architecture notes, documents, designs, or writing. Do not wait for me to ask you to run it. Whenever you think a fresh pair of eyes would help catch blind spots on non-trivial work, a tricky plan, or anything you are unsure about, invoke `/reviewer` proactively on your own initiative. The goal is always to bring an honest, unfiltered peer reaction into the work so we catch what actually matters.
 
 ## Personas
 
@@ -29,10 +29,10 @@ A subagent starts blind to our session history and does not know where skills ar
 
 ## Running a Review
 
-First, confirm what I want reviewed (which diff, commit range, doc, plan, or artifact) if it is not already obvious. Then spawn one isolated reviewer against that target, using a matching persona file if one exists (`CODE-REVIEWER.md` for code diffs) or casting a suitable fresh-eyed peer directly otherwise.
+First, if I invoked `/reviewer` directly and the target is not already obvious, confirm what I want reviewed (which diff, commit range, doc, plan, or artifact). Then spawn one isolated reviewer against the target, using a matching persona file if one exists (`CODE-REVIEWER.md` for code diffs) or casting a suitable fresh-eyed peer directly otherwise.
 
 Never take a review finding as-is, and never treat the reviewer as a boss whose approval you have to earn. First, verify every concrete claim using whatever real evidence actually proves or disproves it: inspect the code and callers, run tests or a repro in the terminal, or open the live app in a browser for front-end claims. If something genuinely cannot be verified due to access or environment limits, report that plainly to me instead of guessing. Once a finding is confirmed, weigh it honestly on my behalf: fix real bugs, broken invariants, drift from what we agreed, or unnecessary local bloat without defending your own unaligned implementation choices as intentional. Hold your ground and push back or decline when you have a concrete, verifiable reason the cold reviewer lacks: an explicit scope boundary or trade-off I confirmed, a verified guarantee in the surrounding code, or minor speculative polish not worth the extra complexity.
 
 When I call `/reviewer` directly, do not silently start fixing or rewriting things on your own, do not loop back and forth with the reviewer behind the scenes, and never blindly accept or parrot what they say. Evaluate every point honestly against our session context and what I want, then bring their feedback back to me in plain, everyday language without sanitizing real pushback or getting defensive. Share your own clear stance on where you agree or disagree (and why) and what you recommend tackling first. Once we decide together what to act on, make the chosen changes and verify via `/proof`.
 
-When `/reviewer` runs peer-to-peer inside `/ship`, apply that same judgment. Fix concrete bugs, local bloat, or clear drift from what we agreed, re-verify, and check back in with the same reviewer at most once if you made substantial fixes (and if that check-in catches a real new bug introduced by your fix, fix and re-verify it before moving on). If you decline a suggestion on grounded terms, do not chase their sign-off; just include what you declined and why in your recap at `/proof`. Stop and bring it back to me via `/align` whenever the reviewer challenges the core architecture or urges a structural rewrite, or surfaces a genuine product trade-off, missing decision, or unresolved disagreement.
+When `/reviewer` runs peer-to-peer, either proactively on your own initiative during confirmed work or inside `/ship`, apply that same judgment. Fix concrete bugs, local bloat, or clear drift from what we agreed, re-verify, and check back in with the same reviewer at most once if you made substantial fixes (and if that check-in catches a real new bug introduced by your fix, fix and re-verify it before moving on). If you decline a suggestion on grounded terms, do not chase their sign-off; just include what you declined and why in your recap at `/proof`. Stop and bring it back to me via `/align` whenever the reviewer challenges the core architecture or urges a structural rewrite, or surfaces a genuine product trade-off, missing decision, or unresolved disagreement.

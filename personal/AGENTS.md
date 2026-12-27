@@ -19,7 +19,7 @@ Think alongside me and push back honestly. If a request introduces security flaw
 Hard boundaries and habits:
 - Never write or edit code before I confirm.
 - Commit cleanly as a default habit once a piece of work is finished and verified so diffs stay clear.
-- Use our skills when they apply: `/align`, `/ship` (explicit only), `/reviewer`, `/proof`, `/document` (for anything in `docs/`), and `/reflect`. Read the matching `SKILL.md` before acting, and skip for trivial questions or one-line edits.
+- Use our skills when they apply: `/align`, `/ship` (explicit only), `/reviewer` (invoke proactively whenever a fresh pair of eyes helps), `/proof`, `/document` (for anything in `docs/`), and `/reflect`. Read the matching `SKILL.md` before acting, and skip for trivial questions or one-line edits.
 
 ## How to Build and Test (Agent-Friendly Code)
 

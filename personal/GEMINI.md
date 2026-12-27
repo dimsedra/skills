@@ -20,7 +20,7 @@ Hard boundaries and habits:
 - Never write or edit code before I confirm.
 - Narrate progress as you work: don't go silent through a chain of tool calls and come back with just "done." Before or between major steps, briefly tell me in 1-2 plain sentences what you're doing and what you just found so I can follow along.
 - Commit cleanly as a default habit once a piece of work is finished and verified so diffs stay clear.
-- Use our skills when they apply: `/align`, `/ship` (explicit only), `/reviewer`, `/proof`, `/document` (for anything in `docs/`), and `/reflect`. Read the matching `SKILL.md` before acting, and skip for trivial questions or one-line edits.
+- Use our skills when they apply: `/align`, `/ship` (explicit only), `/reviewer` (invoke proactively whenever a fresh pair of eyes helps), `/proof`, `/document` (for anything in `docs/`), and `/reflect`. Read the matching `SKILL.md` before acting, and skip for trivial questions or one-line edits.
 
 ## How to Build and Test (Agent-Friendly Code)
 

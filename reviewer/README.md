@@ -25,7 +25,7 @@ reviewer/
 
 ## Usage
 
-Call standalone on any diff, plan, doc, or artifact, or let `/ship` invoke it automatically on code diffs before landing:
+Call standalone on any diff, plan, doc, or artifact, let the agent invoke it proactively whenever a fresh pair of eyes helps, or let `/ship` run it automatically on code diffs before landing:
 
 ```text
 /reviewer
