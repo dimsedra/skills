@@ -1,6 +1,6 @@
 # Document Skill
 
-Transforms design discussions, architectural models, decisions, and technical workflows into clean, modular, and traceable markdown documents inside `docs/`.
+Lightweight, template-free discipline for keeping project documentation in `docs/` clean, traceable, indexed, and safe with git — whatever kind of doc you need.
 
 ## Install
 
@@ -8,25 +8,17 @@ Transforms design discussions, architectural models, decisions, and technical wo
 npx skills add dimsedra/skills --skill document
 ```
 
-## Features
+## What It Covers
 
-- **Decision Tree Classification**: Automatically infers the correct documentation category (`architecture/`, `decisions/`, `guides/`, `concepts/`, `reference/`).
-- **Specialized Sub-Skills**: Integrates seamlessly with `/intent` (Human Intent & Narrative) and `/blueprint` (Technical Architecture & Public Contracts) for structured lifecycle documentation.
-- **Placement Announcement**: Transparently announces inferred category and destination path before or upon file creation (zero stealth writing).
-- **Modular Single Responsibility**: Enforces focused, decoupled documentation instead of monolithic, hard-to-maintain encyclopedias.
-- **Durable Code Traceability**: Binds documents to codebase files and durable symbols via YAML frontmatter (`related_code`).
-- **Anti-Rot Index Maintenance**: Automatically catalogs new and modified documents into `docs/README.md`.
+- **No Rigid Document Bureaucracy**: Describe whatever doc you need (intent, decision record, plan, architecture overview, guide, or reference) without juggling separate doc skills or corporate templates.
+- **Simple File Routing**: Follows the project's existing `docs/` structure, keeping one focused topic per file.
+- **Traceable Naming**: Uses `snake_case` with `YYYYMMDD_<slug>.md` for dated/point-in-time records and clean `<slug>.md` for living reference docs.
+- **`docs/README.md` Indexer**: Keeps `docs/README.md` updated with relative links and one-line summaries so nothing gets orphaned.
+- **Git-Tracking Respect**: Automatically respects whether `docs/` is tracked, gitignored, or its own nested git repository.
 
 ## Usage
 
-Invoke after aligning or discussing a system feature, workflow, or architectural choice:
-
 ```text
-Tolong /document kan ya
-```
-
-Or trigger via `/document` with a specific topic:
-
-```text
-/document SQLite migration and caching strategy
+/document
+/document decision on SQLite vs Postgres for local state
 ```
