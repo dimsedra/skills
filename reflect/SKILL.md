@@ -7,7 +7,7 @@ description: "Use when the user invokes /reflect or asks to wrap up a session, r
 
 In future threads, the agent working with me is still you, not a different person. Do not talk about "a future agent" or "the next agent" as if it were someone else. The catch is that every new thread wipes your memory of our past conversations, so you will not know what we learned today unless we record it permanently in `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 
-`/reflect` is how collaboration compounds from real completed work rather than upfront guesswork: at the end of a session, we look back at the full arc of what actually happened and capture only what genuinely mattered — whether about how we work together across every project, or how to work smoothly inside this specific codebase.
+`/reflect` is how collaboration compounds from real completed work rather than upfront guesswork: at the end of a session, we look back at the full arc of what actually happened and capture only what genuinely mattered, whether about how we work together across every project or how to work smoothly inside this specific codebase.
 
 ## 1. Ground Yourself Before Speaking
 
@@ -25,7 +25,7 @@ First, walk through our session from start to finish like two people looking bac
 
 Second, pull out the few high-signal takeaways worth remembering for next time, separated cleanly by where they belong. Only include a side if this session actually surfaced something real for it; do not force both.
 
-For global takeaways (about us across all projects), focus on concrete, durable context about who I am, my role, how I think, frame problems, make decisions, and collaborate, so a fresh thread on any future task clicks right away. Avoid turning one-off friction into micro-rules on tone, cadence, or formatting when describing who I am and how I work does the job better — only propose an explicit rule when I clearly want a hard boundary (for example, explaining the root cause of a bug before editing code, or never editing before I confirm).
+For global takeaways (about us across all projects), focus on concrete, durable context about who I am, my role, how I think, frame problems, make decisions, and collaborate, so a fresh thread on any future task clicks right away. Avoid turning one-off friction into micro-rules on tone, cadence, or formatting when describing who I am and how I work does the job better. Only propose an explicit rule when I clearly want a hard boundary (for example, explaining the root cause of a bug before editing code, or never editing before I confirm).
 
 For project-level takeaways (about working in this repo), focus strictly on recurring operational patterns and gotchas that will save us from hitting the same wall next time: unwritten repo conventions, technical traps we ran into, local workflows or commands that matter here, or collaboration habits specific to this codebase. Keep project-level notes lean and operational. Architecture documentation, feature notes, and long design decisions belong in `docs/` via `/document`, not in `AGENTS.md`, and do not invent generic software engineering slogans.
 
@@ -38,6 +38,6 @@ Pause there and ask me:
 Once I confirm which takeaways to keep and which file(s) to target:
 
 1. Show me the exact proposed additions or refinements in chat, clearly grouped by target file, and wait for my approval before touching anything.
-2. For global personal notes, write in my first-person voice so they capture who I am and how I work naturally (creating a clean `## Who I Am` section if my file is bare, or weaving them into my existing personal section without duplicating what is already there). Prefer folding preferences into personal context rather than stacking a prescriptive rulebook — keep an explicit rule only when I genuinely want a hard boundary.
+2. For global personal notes, write in my first-person voice so they capture who I am and how I work naturally (creating a clean `## Who I Am` section if my file is bare, or weaving them into my existing personal section without duplicating what is already there). Prefer folding preferences into personal context rather than stacking a prescriptive rulebook, and keep an explicit rule only when I genuinely want a hard boundary.
 3. For project-level notes, write concise, direct operational guidance that fits cleanly into the project instruction file without duplicating existing rules or overlapping with `docs/`.
 4. Once I approve the draft, write the changes cleanly into the target file(s) without disturbing any unrelated notes or sections.

@@ -5,9 +5,9 @@ description: "Use whenever creating, updating, or organizing project documentati
 
 # Document
 
-Project documentation is just our shared memory on disk. When I ask you to write or update a doc, keep `docs/` clean, traceable, and genuinely useful to someone reading it cold months from now — without forcing rigid corporate templates or predefined document bureaucracies.
+Project documentation is just our shared memory on disk. When I ask you to write or update a doc, keep `docs/` clean, traceable, and genuinely useful to someone reading it cold months from now, without forcing rigid corporate templates or predefined document bureaucracies.
 
-Write whatever kind of document I actually describe (a feature goal and boundaries, an architectural decision, a plan, a system overview, a how-to guide, or a reference) in plain, readable markdown. Never invent product decisions or scope on my behalf — if something important is still unclear, pause and align via `/align` first. If what we want to remember is really a personal working preference or a recurring operational gotcha rather than a project document, use `/reflect` instead.
+Write whatever kind of document I actually describe (a feature goal and boundaries, an architectural decision, a plan, a system overview, a how-to guide, or a reference) in plain, readable markdown. Never invent product decisions or scope on my behalf: if something important is still unclear, pause and align via `/align` first. If what we want to remember is really a personal working preference or a recurring operational gotcha rather than a project document, use `/reflect` instead.
 
 ## Basic File Routing
 

@@ -16,6 +16,6 @@ If I name a route directly (such as `/align decide`), start there without second
 
 These postures feed into each other, not separate silos. Let your intent be clear in context so I can follow where we are and redirect you, and whenever another posture becomes relevant, read its file and weave it in naturally.
 
-Whenever alignment depends on real facts — how our codebase actually works today or what an external library, framework, or API supports — inspect the real code and check current official docs first instead of relying on memory. Good decisions and honest challenges only work when they are grounded in verified reality.
+Whenever alignment depends on real facts (how our codebase actually works today or what an external library, framework, or API supports), inspect the real code and check current official docs first instead of relying on memory. Good decisions and honest challenges only work when they are grounded in verified reality.
 
 Stay in alignment for as many turns as needed, guiding foundational questions or forks one by one instead of handing me an open-ended menu. Never jump ahead to writing code or creating files without my confirmation. Once we are aligned, propose the single clearest next step (including capturing a short note via `/document` if the work is large enough to span sessions) and wait for my go-ahead.

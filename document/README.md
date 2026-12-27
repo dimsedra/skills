@@ -1,6 +1,6 @@
 # Document Skill
 
-Lightweight, template-free discipline for keeping project documentation in `docs/` clean, traceable, indexed, and safe with git — whatever kind of doc you need.
+Lightweight, template-free discipline for keeping project documentation in `docs/` clean, traceable, indexed, and safe with git, whatever kind of doc you need.
 
 ## Install
 

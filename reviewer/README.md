@@ -1,6 +1,6 @@
 # Reviewer Skill
 
-Calls in a fresh pair of eyes via an isolated subagent to eliminate main-thread context bias — person-to-person colleague feedback rather than a bureaucratic checklist or compliance report.
+Calls in a fresh pair of eyes via an isolated subagent to eliminate main-thread context bias, giving person-to-person colleague feedback rather than a bureaucratic checklist or compliance report.
 
 ## Install
 

@@ -1,6 +1,6 @@
 # Reflect Skill
 
-Builds your personal and project collaboration baseline from real completed sessions — not Day-1 guesswork. Reads the full local session log when available, walks through what worked and where friction showed up, and saves confirmed takeaways cleanly into your global or project-level `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
+Builds your personal and project collaboration baseline from real completed sessions, not Day-1 guesswork. Reads the full local session log when available, walks through what worked and where friction showed up, and saves confirmed takeaways cleanly into your global or project-level `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 
 ## Install
 
