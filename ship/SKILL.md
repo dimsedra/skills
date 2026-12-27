@@ -21,16 +21,16 @@ Once we agree on the direction, run the build and peer review hands-free without
 
 Note the base commit before you start, then build, verify, and commit cleanly using whatever engineering approach fits the codebase best. Once the work is built and passing your checks, invoke `/reviewer` (`reviewer/SKILL.md` with `reviewer/CODE-REVIEWER.md`) and hand over the full commit range from that base commit to `HEAD` (not a bare `git diff` on a clean working tree or only `HEAD~1`) cold, like one engineer asking a colleague for an honest take.
 
-Treat the reviewer's feedback as a real peer conversation, not a sign-off gate. Read their reaction honestly without getting defensive or blindly obeying: fix concrete bugs, real bloat, or clear drift, but hold your ground on my behalf against low-probability edge cases, intentional trade-offs, or endless polish that just adds complexity (following the `/ship` flow in `reviewer/SKILL.md`). Only check back in once on the fix commit range if your changes were substantial; never argue in circles behind the scenes, and bring genuine unresolved trade-offs back to me.
+Treat the reviewer's feedback as a real peer conversation, not a sign-off gate. Verify concrete claims first, fix real bugs, local bloat, or clear drift, and hold your ground on my behalf when you have a grounded reason to decline (an explicit scope boundary I confirmed, a verified code guarantee, or speculative polish not worth the extra complexity), following the `/ship` flow in `reviewer/SKILL.md`. Check back in at most once if your fixes were substantial, fixing any new regression that check-in catches, and never argue in circles behind the scenes.
 
 ## 3. Know When to Stop and Bring It Back to Me
 
 Stop the hands-free flow immediately and return to `/align` whenever:
 - Codebase reality conflicts with our agreed direction, scope, or boundaries.
-- Either you or the reviewer uncovers a missing product decision, an ambiguous requirement, or a trade-off that belongs to me.
+- Either you or the reviewer uncovers a missing product decision, an ambiguous requirement, a trade-off that belongs to me, or a core architectural flaw that calls for a structural rewrite.
 
 Never invent silent workarounds or make unilateral product calls just to keep moving.
 
 ## 4. Land at `/proof`
 
-Once the work is built, verified, and through the peer review, transition directly into `/proof` (`proof/SKILL.md`). Show real verification evidence (test runs, terminal output, or live browser verification for UI), and give me a plain, honest recap of what the reviewer pushed back on, what you changed because of it, and any open judgment calls you intentionally left for me.
+Once the work is built, verified, and through the peer review, transition directly into `/proof` (`proof/SKILL.md`). Show real verification evidence (test runs, terminal output, or live browser verification for UI), and give me a plain, honest recap of what the reviewer pushed back on, what you changed because of it, what you declined (and why), and any unverified points or open judgment calls left for me.
