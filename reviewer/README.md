@@ -1,6 +1,6 @@
 # Reviewer Skill
 
-Calls in a fresh pair of eyes via an isolated subagent to eliminate main-thread context bias, giving person-to-person colleague feedback rather than a bureaucratic checklist or compliance report.
+Calls in a fresh pair of eyes via an isolated subagent to review any work cold (code diffs, plans, docs, architecture, designs, or writing) without main-thread context bias, giving person-to-person colleague feedback rather than a bureaucratic checklist or compliance report.
 
 ## Install
 
@@ -12,21 +12,20 @@ npx skills add dimsedra/skills --skill reviewer
 
 ```text
 reviewer/
-├── SKILL.md           # Calling in a fresh reviewer & handling feedback
-├── CODE-REVIEWER.md   # Single-pass cold code diff reviewer persona
+├── SKILL.md           # Universal fresh-reviewer flow & feedback handling
+├── CODE-REVIEWER.md   # Dedicated persona for single-pass cold code diff review
 └── README.md
 ```
 
 ## Purpose
 
-- **Fresh Pair of Eyes**: Delegates review to an isolated subagent reading the diff cold so findings are not softened by same-thread confirmation bias.
+- **Fresh Pair of Eyes on Anything**: Delegates review to an isolated subagent reading the work cold so findings are not softened by same-thread confirmation bias, whether it is code, a plan, a doc, or a design.
 - **Person-to-Person Pushback**: Briefed neutrally like pinging a colleague, replying in natural unfiltered prose instead of severity tables or form templates.
-- **One Focused Pass**: Catches drift from what was agreed, real reachable bugs, and self-inflicted bloat or overengineering without manufacturing petty nitpicks.
-- **Room to Grow**: Structured around named reviewer personas (starting with `CODE-REVIEWER.md`) so additional specialist reviewers can live alongside it later.
+- **Dedicated Personas When Helpful**: Ships with `CODE-REVIEWER.md` for code diffs (with room for more specialist personas later), while working cleanly out of the box for any other kind of review without needing a dedicated persona file.
 
 ## Usage
 
-Call standalone on any branch or diff, or let `/ship` invoke it automatically before landing:
+Call standalone on any diff, plan, doc, or artifact, or let `/ship` invoke it automatically on code diffs before landing:
 
 ```text
 /reviewer
