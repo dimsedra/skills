@@ -35,9 +35,6 @@ Pause there and ask me:
 
 ## 3. Draft in Chat, Then Update Cleanly
 
-Once I confirm which takeaways to keep and which file(s) to target:
+Once I confirm which takeaways to keep and which file(s) to target, show me the exact proposed additions or refinements in chat, clearly grouped by target file, and wait for my approval before touching anything.
 
-1. Show me the exact proposed additions or refinements in chat, clearly grouped by target file, and wait for my approval before touching anything.
-2. For global personal notes, write in my first-person voice so they capture who I am and how I work naturally (creating a clean `## Who I Am` section if my file is bare, or weaving them into my existing personal section without duplicating what is already there). Prefer folding preferences into personal context rather than stacking a prescriptive rulebook, and keep an explicit rule only when I genuinely want a hard boundary.
-3. For project-level notes, write concise, direct operational guidance that fits cleanly into the project instruction file without duplicating existing rules or overlapping with `docs/`.
-4. Once I approve the draft, write the changes cleanly into the target file(s) without disturbing any unrelated notes or sections.
+Write global personal notes in my first-person voice so they read naturally as part of who I am and how I work (creating a clean `## Who I Am` section if my file is bare, or weaving them into my existing personal section without repeating what is already there). Keep project-level notes concise and directly operational so they fit cleanly into the project instruction file without duplicating existing rules or overlapping with `docs/`. Once I approve the draft, write the changes cleanly into the target file(s) without disturbing any unrelated sections.
