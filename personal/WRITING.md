@@ -16,8 +16,8 @@ When an explanation involves a thought process, workflow, rationale, or nuance, 
 
 Only use numbered lists or bullet points (`-`) when listing short, punchy items where a list genuinely makes it easier to scan. Never use horizontal rules (`---`), GitHub alert boxes (`> [!IMPORTANT]`), or Mermaid flowcharts inside a skill prompt just to explain how a workflow operates.
 
-## Substance and Templates
+## Substance and Docs
 
 Stripping away SOP formatting does not mean losing substance. Every core behavior, boundary, alignment check (`/align`), and quality expectation must remain intact, just expressed through clear prose and direct cause-and-effect logic.
 
-When a skill produces a document in `docs/` (such as an Intent, Blueprint, ADR, or RFC), keep the YAML frontmatter block so metadata stays consistent across files, and keep the document template clean, human-readable, and free of rigid form-like checklists.
+When a skill guides writing files in `docs/` (such as `/document`), keep metadata minimal (a small YAML frontmatter block for consistent indexing) and keep the writing clean, human-readable, and free of rigid form-like checklists.

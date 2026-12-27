@@ -162,6 +162,19 @@ test('fails when a backticked cross-skill file reference does not exist', () => 
   assert.match(result.stderr, /proof\/SKILL\.md: broken file reference "align\/MISSING\.md"/);
 });
 
+test('fails when a backticked SKILL.md reference points to a deleted or missing skill', () => {
+  const repoDir = createValidRepo();
+  writeFileSync(
+    join(repoDir, 'proof', 'SKILL.md'),
+    '---\nname: proof\ndescription: Use when proving work.\n---\n\nSee `audit/SKILL.md`.\n',
+  );
+
+  const result = runCheck(repoDir);
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /proof\/SKILL\.md: broken file reference "audit\/SKILL\.md"/);
+});
+
 // Skill list sync checks
 
 test('fails when a skill directory is missing from README.md', () => {

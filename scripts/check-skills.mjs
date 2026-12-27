@@ -172,7 +172,7 @@ function isSkillFileReference(token, skillSet) {
   if (slashIndex === -1) return false;
 
   const prefix = token.slice(0, slashIndex);
-  return skillSet.has(prefix);
+  return skillSet.has(prefix) || token.endsWith('/SKILL.md');
 }
 
 function checkCrossSkillReferences(repoRoot, fileLabel, strippedContent, skillSet, errors) {
