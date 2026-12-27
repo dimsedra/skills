@@ -7,7 +7,9 @@ description: "Use when showing completed work to the user, answering verificatio
 
 `/proof` is where you show me your work and I verify whether you actually did what I asked, the way I wanted it.
 
-Do not hand me a summary of modified files or a rigid checklist. Show me what you did and prove that it works against what I asked for (our conversation, the Intent, the Blueprint, and my engineering rules). Use whatever proof actually fits the work: running tests, executing the code in the terminal, showing real output, or walking through the exact code path.
+Do not hand me a summary of modified files or a rigid checklist. Show me what you did and prove that it works against what I asked for (our conversation, any relevant notes in `docs/`, and my instruction files if present). Use whatever proof actually fits the work: running tests, executing the code in the terminal, showing real output, or walking through the exact code path.
+
+For UI, layout, or interactive front-end changes, reading code or running markup unit tests does not count as proof. Open and exercise the real rendered app in a browser (checking the actual flows, layout, and console/network errors) and show what you observed.
 
 Before you claim anything is done, both when you first present your work and whenever I ask a follow-up question, ask yourself two questions:
 

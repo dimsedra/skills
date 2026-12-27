@@ -1,6 +1,6 @@
 # Reflect Skill
 
-Walks through your full session from start to finish (reading the local session log when available so compaction does not erase early signal), pulls out high-signal lessons, and saves them cleanly into your global or project-level `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` so tomorrow starts with less friction.
+Builds your personal and project collaboration baseline from real completed sessions, not Day-1 guesswork. Reads the full local session log when available, walks through what worked and where friction showed up, and saves confirmed takeaways cleanly into your global or project-level `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 
 ## Install
 
@@ -10,15 +10,15 @@ npx skills add dimsedra/skills --skill reflect
 
 ## Features
 
-- **Full-Session Grounding**: Reads the harness's local session transcript when available so earlier corrections and turning points survive compaction, and tells you plainly if it has to fall back to the remaining context window.
-- **Chronological Session Walk-Through First**: Traces the actual story of the session from start to finish like two teammates looking back at what they just went through together, before pulling out takeaways.
-- **Continuous Partnership**: Treats future threads as the same ongoing partnership rather than a separate "future agent", capturing what needs to survive the memory reset between sessions.
-- **Clear Global vs. Project Separation**: Routes personal working-style and communication lessons to your global instruction file, and recurring repo conventions, workflows, and gotchas to the project-level instruction file (keeping architecture and long design docs in `docs/`).
-- **Safe, Approved Updates**: Drafts exact changes in chat grouped by target file for your approval first, leaving the `/setup` managed engineering block untouched.
+- **Real Signal Over Upfront Guessing**: Captures working preferences, boundaries, and repo gotchas from concrete moments in completed sessions instead of abstract onboarding forms.
+- **Full-Session Grounding**: Reads the harness's local session transcript when available so earlier corrections and turning points survive compaction, and tells you plainly if it falls back to the remaining context window.
+- **Chronological Walk-Through First**: Reviews the actual story of the session like two teammates looking back before proposing takeaways.
+- **Clean Global vs. Project Routing**: Keeps personal role and collaboration context in your global instruction file, recurring repo gotchas in your project instruction file, and project documentation in `docs/` via `/document`.
+- **Approved Edits Only**: Drafts exact changes in chat grouped by target file and waits for your go-ahead before editing anything.
 
 ## Usage
 
-Run `/reflect` at the end of a session:
+Run `/reflect` after finishing a task or wrapping up a session:
 
 ```text
 /reflect

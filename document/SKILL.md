@@ -1,36 +1,40 @@
 ---
 name: document
-description: Use when documenting architecture, decisions, workflows, concepts, or technical specifications into a modular, traceable, and easily maintainable docs/ structure, whether explicitly invoked or when capturing a newly approved abstraction, workflow, or system change in docs/ is the clearest next step.
+description: "Use whenever creating, updating, or organizing project documentation in docs/ (whether a feature intent, decision note, architecture overview, plan, guide, or reference) to keep files clean, traceable, indexed in docs/README.md, and respectful of git tracking."
 ---
 
 # Document
 
-When I ask you to document architecture, workflows, domain concepts, or technical references, keep our `docs/` folder clean, modular, and genuinely useful to someone reading it cold months from now.
+Project documentation is just our shared memory on disk. When I ask you to write or update a doc, keep `docs/` clean, traceable, and genuinely useful to someone reading it cold months from now, without forcing rigid corporate templates or predefined document bureaucracies.
 
-Synthesize how the system actually works and the mental models behind it — never dump raw chat transcripts or recaps of our back-and-forth. Keep each doc focused on one topic rather than mixing architecture, setup guides, and decision records into one giant file. If what I ask you to document spans multiple topics, flag that and suggest how to split it before writing.
+Write whatever kind of document I actually describe (a feature goal and boundaries, an architectural decision, a plan, a system overview, a how-to guide, or a reference) in plain, readable markdown. Never invent product decisions or scope on my behalf: if something important is still unclear, pause and align via `/align` first. If what we want to remember is really a personal working preference or a recurring operational gotcha rather than a project document, use `/reflect` instead.
 
-## Where Documents Live
+## Where Files Go
 
-Check the existing `docs/` tree first. Follow any established layout the project already uses, and update an existing doc instead of creating a duplicate. Otherwise, use these folders:
+Check the existing `docs/` tree first. Follow whatever folder structure the project already uses, and update an existing doc instead of creating a duplicate.
 
-- `docs/architecture/`: How the system works — component boundaries, data flow, state transitions, and how pieces talk to each other.
-- `docs/guides/`: Practical how-to recipes, local setup, runbooks, migrations, and operational steps.
-- `docs/concepts/`: Domain mental models, core entities, terminology, and business rules.
-- `docs/reference/`: API endpoints, config schemas, CLI flags, and database models.
-- Specialized docs have their own skills: `/intent` (`docs/intent/`), `/blueprint` (`docs/blueprint/`), `/rfc` (`docs/rfc/`), `/adr` (`docs/decisions/`), and `/report` (`docs/report/`).
+Keep each file focused on one clear topic so our docs stay easy to scan, revise, and delete later. When a project has no `docs/` layout yet, keep it flat or group lightly only when folders actually become useful (for example `docs/architecture/`, `docs/decisions/`, `docs/guides/`, or `docs/notes/`) instead of creating empty boilerplate folders upfront.
 
-## How to Write and Maintain Docs
+## Naming and Metadata
 
-Anchor technical explanations to the real codebase using stable symbol names (`path/to/file.ext` -> `ClassName.method()`) rather than brittle line numbers.
+Keep filenames in `snake_case`. For dated or point-in-time records (feature intents, plans, architectural decisions, proposals, or investigation notes), prefix the filename with the date (`YYYYMMDD_<slug>.md`) so history stays sortable and easy to trace; when we revise it later, keep the original filename and just update `last_updated`. For living reference docs like system overviews or setup guides, a clean `<slug>.md` works fine.
 
-Keep the frontmatter light (add `related_code` when anchoring to specific source files) and structure the body around whatever headings make the topic clearest:
+When you reference code inside a doc, anchor it to stable file and symbol names (`path/to/file.ext` -> `SymbolName`) rather than brittle line numbers. Keep frontmatter minimal:
 
 ```markdown
 ---
-title: "[Descriptive Document Title]"
-type: "[architecture | guide | concept | reference]"
+title: "[Clear Document Title]"
 last_updated: YYYY-MM-DD
 ---
 ```
 
-Start with a brief plain-language overview, walk through the mechanics or guide clearly, and link to related docs or code entry points where helpful. Always list new or updated docs in `docs/README.md` with a relative link and a short one-line summary so nothing gets orphaned.
+## Keeping `docs/README.md` Up to Date
+
+Treat `docs/README.md` as the root index of `docs/`. Check it before writing a new doc or answering questions about the project so you know what we already have. Whenever you create, rename, or remove a doc, update `docs/README.md` with a relative link and a short one-line summary so nothing gets orphaned.
+
+## Respecting How `docs/` Is Tracked in Git
+
+Before staging or committing anything under `docs/`, check how the repository tracks it:
+- If `docs/` is in `.gitignore` (or otherwise excluded from VCS), treat that as intentional. Never edit `.gitignore` to track it or use `git add -f`.
+- If `docs/` has its own `.git` (nested repo or submodule), treat it as a separate repository: run git commands for it from inside `docs/` (`git -C docs ...`), never stage or commit it as part of the parent project's commits, and never link to it from parent source code or codebase READMEs.
+- If `docs/` is a normal tracked folder in the project repo, handle it like any other directory. If it is unclear whether `docs/` should be tracked, ask me before changing anything.

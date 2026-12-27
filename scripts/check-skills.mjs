@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verifies skill frontmatter, internal file links, and skill list sync across the repository.
+// Verifies skill frontmatter, internal file links, and README sync across the repository.
 // Usage: node scripts/check-skills.mjs [repoRoot]
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -10,7 +10,6 @@ const DEFAULT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const NON_SKILL_DIRS = new Set(['personal', 'scripts']);
 const MARKDOWN_LINK_PATTERN = /\[[^\]]*\]\(([^)]+)\)/g;
 const INLINE_CODE_PATTERN = /`([^`\n]+)`/g;
-const SLASH_SKILL_PATTERN = /\/([a-z0-9_-]+)/g;
 
 function discoverSkills(repoRoot, errors) {
   const entries = readdirSync(repoRoot, { withFileTypes: true });
@@ -121,7 +120,7 @@ function checkFrontmatter(repoRoot, skillName, errors) {
   const fileLabel = `${skillName}/SKILL.md`;
   const content = readFileSync(join(repoRoot, fileLabel), 'utf8');
   const fields = parseFrontmatter(content, fileLabel, errors);
-  if (!fields) return null;
+  if (!fields) return;
 
   if (!fields.has('name')) {
     errors.push(`${fileLabel}: frontmatter is missing a non-empty name`);
@@ -134,11 +133,10 @@ function checkFrontmatter(repoRoot, skillName, errors) {
 
   if (!fields.has('description')) {
     errors.push(`${fileLabel}: frontmatter is missing a non-empty description`);
-    return { description: '' };
+    return;
   }
 
-  const description = parseYamlScalar(fields.get('description'), 'description', fileLabel, errors);
-  return { description };
+  parseYamlScalar(fields.get('description'), 'description', fileLabel, errors);
 }
 
 function isExternalOrAnchor(target) {
@@ -174,7 +172,7 @@ function isSkillFileReference(token, skillSet) {
   if (slashIndex === -1) return false;
 
   const prefix = token.slice(0, slashIndex);
-  return skillSet.has(prefix);
+  return skillSet.has(prefix) || token.endsWith('/SKILL.md');
 }
 
 function checkCrossSkillReferences(repoRoot, fileLabel, strippedContent, skillSet, errors) {
@@ -204,21 +202,6 @@ function checkReadmeSkillList(repoRoot, skills, errors) {
   }
 }
 
-function checkSetupSkillList(skills, setupDescription, errors) {
-  if (setupDescription === null) return;
-
-  const mentionedSkills = new Set(
-    Array.from(setupDescription.matchAll(SLASH_SKILL_PATTERN), (match) => match[1]),
-  );
-
-  for (const skillName of skills) {
-    if (skillName === 'setup') continue;
-    if (!mentionedSkills.has(skillName)) {
-      errors.push(`setup/SKILL.md: frontmatter description is missing "/${skillName}"`);
-    }
-  }
-}
-
 function main() {
   const args = process.argv.slice(2);
   if (args.length > 1) {
@@ -232,12 +215,8 @@ function main() {
     throw new Error(`No skill directories containing SKILL.md found in ${repoRoot}`);
   }
 
-  let setupDescription = null;
   for (const skillName of skills) {
-    const parsed = checkFrontmatter(repoRoot, skillName, errors);
-    if (skillName === 'setup' && parsed) {
-      setupDescription = parsed.description;
-    }
+    checkFrontmatter(repoRoot, skillName, errors);
   }
 
   const skillSet = new Set(skills);
@@ -249,7 +228,6 @@ function main() {
   }
 
   checkReadmeSkillList(repoRoot, skills, errors);
-  checkSetupSkillList(skills, setupDescription, errors);
 
   if (errors.length > 0) {
     for (const message of errors) {

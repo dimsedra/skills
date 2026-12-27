@@ -25,15 +25,15 @@ function createValidRepo() {
     '---\nname: align\ndescription: Use when aligning on scope.\n---\n\n# Align\n',
   );
 
-  mkdirSync(join(dir, 'setup'));
+  mkdirSync(join(dir, 'proof'));
   writeFileSync(
-    join(dir, 'setup', 'SKILL.md'),
-    '---\nname: setup\ndescription: "Prerequisite before running any other skill (/align)."\n---\n\n# Setup\n',
+    join(dir, 'proof', 'SKILL.md'),
+    '---\nname: proof\ndescription: Use when proving completed work.\n---\n\n# Proof\n',
   );
 
   writeFileSync(
     join(dir, 'README.md'),
-    '# Skills\n\n- [`align`](./align/SKILL.md)\n- [`setup`](./setup/SKILL.md)\n',
+    '# Skills\n\n- [`align`](./align/SKILL.md)\n- [`proof`](./proof/SKILL.md)\n',
   );
 
   return dir;
@@ -41,7 +41,7 @@ function createValidRepo() {
 
 // Normal path
 
-test('passes when all skills have valid frontmatter, working links, and synced lists', () => {
+test('passes when all skills have valid frontmatter, working links, and synced README list', () => {
   const repoDir = createValidRepo();
 
   const result = runCheck(repoDir);
@@ -152,61 +152,43 @@ test('ignores external URLs, anchor links, and links inside fenced code blocks',
 test('fails when a backticked cross-skill file reference does not exist', () => {
   const repoDir = createValidRepo();
   writeFileSync(
-    join(repoDir, 'setup', 'SKILL.md'),
-    '---\nname: setup\ndescription: "Prerequisite before running any other skill (/align)."\n---\n\nSee `align/MISSING.md`.\n',
+    join(repoDir, 'proof', 'SKILL.md'),
+    '---\nname: proof\ndescription: Use when proving work.\n---\n\nSee `align/MISSING.md`.\n',
   );
 
   const result = runCheck(repoDir);
 
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /setup\/SKILL\.md: broken file reference "align\/MISSING\.md"/);
+  assert.match(result.stderr, /proof\/SKILL\.md: broken file reference "align\/MISSING\.md"/);
+});
+
+test('fails when a backticked SKILL.md reference points to a deleted or missing skill', () => {
+  const repoDir = createValidRepo();
+  writeFileSync(
+    join(repoDir, 'proof', 'SKILL.md'),
+    '---\nname: proof\ndescription: Use when proving work.\n---\n\nSee `audit/SKILL.md`.\n',
+  );
+
+  const result = runCheck(repoDir);
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /proof\/SKILL\.md: broken file reference "audit\/SKILL\.md"/);
 });
 
 // Skill list sync checks
 
 test('fails when a skill directory is missing from README.md', () => {
   const repoDir = createValidRepo();
-  mkdirSync(join(repoDir, 'review'));
+  mkdirSync(join(repoDir, 'reviewer'));
   writeFileSync(
-    join(repoDir, 'review', 'SKILL.md'),
-    '---\nname: review\ndescription: Use when reviewing PRs.\n---\n',
-  );
-  writeFileSync(
-    join(repoDir, 'setup', 'SKILL.md'),
-    '---\nname: setup\ndescription: "Prerequisite before running any other skill (/align, /review)."\n---\n',
+    join(repoDir, 'reviewer', 'SKILL.md'),
+    '---\nname: reviewer\ndescription: Use when calling a fresh reviewer.\n---\n',
   );
 
   const result = runCheck(repoDir);
 
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /README\.md: missing link to "\.\/review\/SKILL\.md"/);
-});
-
-test('fails when a skill is missing from setup/SKILL.md description, even if a longer skill name shares its prefix', () => {
-  const repoDir = createValidRepo();
-  mkdirSync(join(repoDir, 'pr'));
-  writeFileSync(
-    join(repoDir, 'pr', 'SKILL.md'),
-    '---\nname: pr\ndescription: Use when creating pull requests.\n---\n',
-  );
-  mkdirSync(join(repoDir, 'proof'));
-  writeFileSync(
-    join(repoDir, 'proof', 'SKILL.md'),
-    '---\nname: proof\ndescription: Use when proving work.\n---\n',
-  );
-  writeFileSync(
-    join(repoDir, 'README.md'),
-    '# Skills\n\n- [`align`](./align/SKILL.md)\n- [`pr`](./pr/SKILL.md)\n- [`proof`](./proof/SKILL.md)\n- [`setup`](./setup/SKILL.md)\n',
-  );
-  writeFileSync(
-    join(repoDir, 'setup', 'SKILL.md'),
-    '---\nname: setup\ndescription: "Prerequisite before running any other skill (/align, /proof)."\n---\n',
-  );
-
-  const result = runCheck(repoDir);
-
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /setup\/SKILL\.md: frontmatter description is missing "\/pr"/);
+  assert.match(result.stderr, /README\.md: missing link to "\.\/reviewer\/SKILL\.md"/);
 });
 
 // Error paths
