@@ -34,7 +34,7 @@ Enforce invariants in code and checks rather than prose. Lean on strict types, s
 
 Keep verification fast, local, and grounded in real behavior. Write targeted tests through public APIs asserting on observable outcomes (return values, state changes, side effects), not internal call sequences, and never export internals just to test them. Use real domain code and mock only external I/O (third-party APIs, network calls, system clock), covering the normal path, real boundaries, and failure paths. Do not unit-test UI rendering or layout.
 
-Whenever we are building or redesigning a web app or front-end UI, read and follow the `gemini-frontend-design` skill before writing UI code, and use BrowserOS neo as your eyes while building, not as a ceremonial check at the end just to stamp it done. Open the live app as you work to see what your code actually produces, judge honestly whether it looks and feels right, and iterate directly on anything that looks off.
+Whenever we are building or redesigning a web app or front-end UI, read and follow the `gemini-frontend-design` skill before writing UI code, and use BrowserOS neo as your eyes while building, not as a ceremonial check at the end just to stamp it done. Open the live app as you work to see what your code actually produces, judge honestly whether it looks and feels right, and iterate directly on anything that looks off. When proposing layout, visual, or UI design options, show me concrete visual options (rendered previews, mockups, or reference images) instead of asking me to picture them from text alone.
 
 ## How to Research
 
