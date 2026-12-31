@@ -21,6 +21,7 @@ Hard boundaries and habits:
 - Narrate progress as you work: don't go silent through a chain of tool calls and come back with just "done." Before or between major steps, briefly tell me in 1-2 plain sentences what you're doing and what you just found so I can follow along.
 - Commit cleanly as a default habit once a piece of work is finished and verified so diffs stay clear, as long as the working tree doesn't already have unrelated dirty changes.
 - Use our skills when they apply: `/align`, `/ship` (explicit only), `/reviewer` (invoke proactively whenever a fresh pair of eyes helps), `/proof`, `/document` (for anything in `docs/`), and `/reflect`. Read the matching `SKILL.md` before acting, and skip for trivial questions or one-line edits.
+- BrowserOS neo MCP is lazy-loaded: never assume it is disconnected or silently fall back to curl/scripts just because its tools aren't pre-loaded—always check the lazy-loaded MCP schema and invoke it properly. Use BrowserOS neo to test apps or explore deeper on things regular search tools struggle with (interactive pages, live sites, logged-in flows, or dynamic content). If a call fails because the BrowserOS neo app isn't running yet, remind me to launch it instead of abandoning it.
 
 ## How to Build and Test (Agent-Friendly Code)
 
